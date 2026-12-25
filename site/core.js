@@ -6,6 +6,8 @@ const SET = {
   ind: Tags.inGroup('ind'), role: Tags.inGroup('role'), path: Tags.inGroup('path'),
   want: ['Recruiting help', 'Class advice', 'A friend in BUAI', 'Regular check-ins', 'Resume feedback', 'Interview practice', 'Club advice', 'A study partner', 'Help settling in at USC']
 };
+// A student can pick up to PICKS choices in each group of the profile form.
+const PICKS = 3;
 const CAP = 4, GOAL = 28, ME = 'maya', KEY = 'buai-connect-2';
 const DAYS = ['Mon, Feb 1', 'Tue, Feb 2', 'Wed, Feb 3', 'Thu, Feb 4', 'Fri, Feb 5'], TIMES = ['10 am', '12 pm', '2 pm', '4 pm', '6 pm'], PLACES = ['Tutor Campus Center', 'Leavey Library', 'Fertitta Hall'];
 const fresh = () => ({

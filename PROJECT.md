@@ -22,6 +22,7 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Nobody requests a person by name.
 - Profiles show a photo, name, year, 3 or 4 tags and a LinkedIn link. No hobbies, no "ask me about", no job descriptions.
 - A USC email ending in @usc.edu is required. It is the first field in the profile form. Only the director's pages show it. Student cards, search and other students never do.
+- Students can pick up to 3 choices in each group: industries, roles, USC paths and what they want. Without a limit, someone who picked everything would match with everyone. The limit is `PICKS` in `site/core.js`.
 - What a student wants from a big or little has 9 choices, set in `site/core.js`. It is required, and only their matches and the director see it.
 - Students who never sign up get reminders, then are placed anyway.
 - The director's main page shows only what needs him, with three suggestions per gap. All matches and the family tree are separate pages.

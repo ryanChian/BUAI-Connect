@@ -9,3 +9,5 @@ for(let k=0;k<300;k++){const c=Array.from({length:6},()=>Array.from({length:6},(
 let fails=0;for(let q=0;q<2000;q++){const n=[0,1,2,3].map(()=>Math.floor(Math.random()*13));const P=[];n.forEach((c,y)=>{for(let i=0;i<c;i++)P.push({...list[Math.floor(Math.random()*30)],id:y+'-'+i,year:y})});const r=M.match(P);if(M.gaps(P,r).length||r.some(x=>x.b[0]<=x.l[0]))fails++}
 console.log('solver wrong',wrong,'/300; coverage fails',fails,'/2000');
 const all=[...list,...missing];console.log(M.gaps(all,pr),M.suggest(all,pr,'riley','big').map(p=>p.name));
+const over=list.filter(p=>[p.ind,p.role,p.path,p.want].some(a=>a.length>3)).map(p=>p.id);console.log('over the limit of 3:',over.length?over:'none');
+if(wrong||fails||over.length)process.exitCode=1;

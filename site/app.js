@@ -241,6 +241,7 @@ const A = {
   try: d => find(d.q),
   tag: d => {
     const a = S.me[d.k];
+    if (!a.includes(d.t) && a.length >= PICKS) return;
     S.me[d.k] = a.includes(d.t) ? a.filter(x => x !== d.t) : [...a, d.t];
     S.me.link = $('#link').value;
     if (err !== 'email') err = '';
@@ -534,6 +535,8 @@ function start(d) {
   try {
     const o = d?.S || JSON.parse(localStorage.getItem(KEY));
     if (o?.pairs) S = { ...S, ...o, me: { ...S.me, ...o.me } };
+    // Profiles saved before the limit may hold more choices.
+    for (const k in SET) S.me[k] = S.me[k].slice(0, PICKS);
   } catch {}
   draft = d?.draft || '';
   S.chats.forEach(c => {
