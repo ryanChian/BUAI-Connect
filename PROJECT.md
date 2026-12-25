@@ -11,7 +11,7 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 
 ## How it works
 
-1. A student creates a profile. AI asks three questions and picks tags, which the student can edit.
+1. A student fills out one profile form and picks their own tags. There is no AI question flow.
 2. The Meet page opens. Students browse, message and book coffee chats while matching waits for enough profiles.
 3. Once enough profiles are in, the director runs matching, fills any gaps and sends the reveal email.
 4. Students open their match in the reveal.
@@ -21,8 +21,8 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Any older student can be a big for any younger one. Everyone except seniors gets a big. Everyone except freshmen gets at least one little.
 - Nobody requests a person by name.
 - Profiles show a photo, name, year, 3 or 4 tags and a LinkedIn link. No hobbies, no "ask me about", no job descriptions.
-- A USC email ending in @usc.edu is required. It is the first field in the profile form, and the AI questions ask for it first. Only the director's pages show it. Student cards, search and other students never do.
-- What a student wants from a big or little is required, and only their matches and the director see it.
+- A USC email ending in @usc.edu is required. It is the first field in the profile form. Only the director's pages show it. Student cards, search and other students never do.
+- What a student wants from a big or little has 9 choices, set in `site/core.js`. It is required, and only their matches and the director see it.
 - Students who never sign up get reminders, then are placed anyway.
 - The director's main page shows only what needs him, with three suggestions per gap. All matches and the family tree are separate pages.
 - The top of How it works explains what a big and a little are.
@@ -38,7 +38,7 @@ It should feel like USC Marshall: classic, calm and carefully made.
 **Color**
 - Cardinal #990000, gold #ffcc00, black, white and grays. The page background is light gray.
 - Cardinal goes in the header, one main section and the key buttons. Gold is only for thin lines and small accents. No large yellow blocks, no pink, no brown.
-- The 15 tags are the only other colors on the site. The site has a light mode only.
+- The 51 tags are the only other colors on the site. The site has a light mode only.
 
 **Type**
 - Two fonts only. EB Garamond is for the site name, menu, headings, step titles, student names, initials and large numbers. Source Sans 3 is for everything else, including body text, buttons, forms, tags and small notes.
@@ -50,18 +50,18 @@ It should feel like USC Marshall: classic, calm and carefully made.
 **Drawings and photos**
 - The top of the home page is one wide sunset image of brick campus buildings and a clock tower. Don't stretch, recolor, redraw or tint it. The text sits in the open sky, or above the image on phones.
 - Everything else uses thin, even line drawings of arches: the footer strip, the sign-up arch and the match invitations.
-- No drawn people and no other photos. Students can upload their own photo. Until they do, their initials sit in an arched doorframe, never a circle.
+- No drawn people and no other photos. Students can upload their own photo. Photos are circles everywhere. Until a student adds one, their initials sit in the same circle.
 - Thin double lines open the main sections. The footer has one unbroken double line under the centered USC and Marshall logos. The small gold ornament appears on match cards and in the invitations.
 - The reveal is a set of invitations that open like doors. The slanted cuts and the lightning are gone.
 - Don't redraw, recolor or crop the USC, Marshall, BUAI or LinkedIn logos.
 
 **Layout**
-- Page content is centered, with equal space on the left and right. The logo, headings, buttons and sections start on the same left edge. Pages with a single narrow card, such as the profile questions, are centered as one column instead.
+- Page content is centered, with equal space on the left and right. The logo, headings, buttons and sections start on the same left edge. My matches is one centered column when a student has a single match.
 
 **Tags and cards**
 - Each tag has its own color and icon. A light fill means an industry, an outline means a role, and an underline means a USC path. They look the same on every page and are all defined in `site/tags.js`.
 - Brandon Lee and Kyle Williams are examples on the home page only. They are not in the sample roster.
-- The student card is the same everywhere: doorframe, name, class line, then Industry, Role and USC path. The LinkedIn button is at the top right.
+- The student card is the same everywhere: photo circle, name, class line, then Industry, Role and USC path. The LinkedIn button is at the top right.
 
 **Writing**
 - Short, plain sentences a freshman can follow. Say "sign up" and "match", and avoid program jargon.
@@ -86,7 +86,7 @@ Run the checks with `node tests/matching.test.js`. They compare the solver with 
 - `site/core.js`: saved state and small helpers
 - `site/views.js`: what each page and dialog looks like, and most of the text
 - `site/app.js`: what buttons and forms do, and the AI calls
-- `site/tags.js`: the 15 tags, their colors and icons
+- `site/tags.js`: the 51 tags (22 industries, 16 roles, 13 USC paths), their colors and icons
 - `site/arcade.js`: the line drawings
 - `site/match.js`: matching
 - `site/students.js`: 33 invented students
