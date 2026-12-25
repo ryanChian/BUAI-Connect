@@ -1,0 +1,28 @@
+/* Text levels, tags, student card and match card. Shared by every page. */
+@font-face{font-family:"Caslon Text";src:url(fonts/caslon-text-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--dark:#454545}
+body{font-variant-ligatures:common-ligatures;font-kerning:normal}
+h1,h2{letter-spacing:-.012em}
+.name{font:400 23px/1.2 var(--serif);letter-spacing:-.005em}
+.note{font:italic 400 16px/1.4 var(--serif);color:var(--dark)}
+.label{font:400 14.5px/1.3 var(--sans);color:var(--gray)}
+.lines{height:4px;border:0;border-block:1px solid var(--mid);margin:0}.lines.gold{border-color:var(--gold)}
+.ornament{display:block;width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.1;flex:none}
+
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px 0 7px;border:1px solid transparent;border-radius:3px;background:none;color:var(--c);font:600 15px/1 var(--sans);white-space:nowrap}
+.tag svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:3;flex:none}
+.tag.ind{background:var(--tint)}.tag.role{border-color:var(--c)}.tag.path{border-width:0;border-radius:0;box-shadow:inset 0 -2px 0 var(--c);padding-inline:3px}button.tag.path[aria-pressed=true]{border-radius:3px 3px 0 0}
+button.tag{position:relative;cursor:pointer}button.tag::after{content:"";position:absolute;inset:-9px -3px}button.tag:hover{background:var(--tint)}button.tag[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}button.tag:focus-visible{outline:3px solid #000;outline-offset:4px}
+
+.card{background:#fff;border:1px solid var(--rule);padding:22px}
+.card .who{display:grid;grid-template-columns:48px minmax(0,1fr) 36px;gap:12px;align-items:center}.card .niche{width:48px;height:58px}.card .niche b{font-size:17px}.card .note{margin-top:3px}
+.li{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;align-self:start;margin:-8px -8px 0 0;justify-self:end}.li img{width:36px;height:36px;display:block}.li:hover{background:var(--pale)}
+.card dl{margin-top:18px;border-top:1px solid var(--rule);padding-top:8px}.card dl div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:6px 0;align-items:start}.card dt{line-height:28px}.card dd{display:flex;flex-wrap:wrap;gap:6px}
+
+.match{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.match .doors{position:relative;display:grid;grid-template-columns:1fr 1fr;justify-items:center}.match .niche{width:64px;height:77px}.match .niche b{font-size:22px}.match .ornament{width:26px;height:26px}
+.match .join{position:absolute;left:calc(25% + 37px);right:calc(25% + 37px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px}.match .join i{flex:1;height:4px;border-block:1px solid var(--mid)}
+.match .people{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.match .name{font-size:21px;margin-top:1px}
+.match .shared{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);text-wrap:balance}
+.end{display:flex;align-items:center;gap:16px}.end .lines{flex:1}
+.credit{font-size:15px;color:var(--gray)}
