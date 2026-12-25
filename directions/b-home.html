@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUAI Connect, direction B: home</title>
+<link rel="icon" href="../site/logo.png">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="b.css">
+</head>
+<body>
+<div class="proto"><div class="wrap"><span>Direction B</span><a href="b-home.html" aria-current="page">Home</a><a href="b-meet.html">Meet</a><a class="end" href="a-home.html">See direction A</a></div></div>
+<header><div class="wrap mast"><a class="brand" href="b-home.html"><img src="../site/logo.png" alt="BUAI logo">BUAI Connect</a><img src="../site/marshall.png" alt="USC Marshall School of Business" width="176" height="44"></div><div class="bar"><div class="wrap"><nav aria-label="Main"><a href="b-home.html" aria-current="page">Home</a><a href="#how">How it works</a><a href="#">Profile</a></nav></div></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><h1>Find your big and your little in BUAI</h1><p>A big is an older student in the program. A little is a younger one. Tell us what you're interested in, and we'll match you once enough students sign up.</p><a class="btn" href="b-meet.html">Set up my profile</a></div><div id="art"></div></div></section>
+<section class="how" id="how"><div class="wrap steps">
+<div><h2>How it works</h2><a class="more" href="#how">See how matching works</a></div>
+<article><h3>Fill out your profile</h3><p>Answer three questions and AI will suggest tags for you. You can change them. Then you can message people and set up coffee chats right away.</p><div class="show" id="sample"></div></article>
+<article><h3>Get your match</h3><p>When enough students have signed up, we match you with a big, a little or both, based on what you have in common. We'll email you when you can open it.</p><div class="show pair" id="pair"></div></article>
+</div></section>
+</main>
+<footer><div class="edge" id="edge"></div><div class="wrap logos"><img src="../site/usc.png" alt="USC University of Southern California" width="250"><img src="../site/marshall.png" alt="USC Marshall School of Business" width="190"></div></footer>
+<script src="../site/match.js"></script><script src="../site/students.js"></script><script src="shared.js"></script><script src="window.js"></script>
+<script>
+const $ = s => document.querySelector(s), who = id => UI.byId(id), P = who('priya'), T = UI.tags(P);
+$('#art').innerHTML = FanWindow.draw(UI.roster, 'maya');
+$('#edge').innerHTML = FanWindow.band();
+$('#sample').innerHTML = `${FanWindow.roundel(UI.initials(P), true)}<div><h3>${P.name}</h3>Freshman<br>${[...T.ind, ...T.role, ...T.path].join(', ')}</div>`;
+$('#pair').innerHTML = [['priya', 'Freshman'], ['arjun', 'Junior']].map(([id, y]) => `<div>${FanWindow.roundel(UI.initials(who(id)))}${who(id).name}<small>${y}</small></div>`).join('<i></i>');
+</script>
+</body>
+</html>

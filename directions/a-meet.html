@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUAI Connect, direction A: Meet</title>
+<link rel="icon" href="../site/logo.png">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="a.css">
+</head>
+<body>
+<div class="proto"><div class="wrap"><span>Direction A</span><a href="a-home.html">Home</a><a href="a-meet.html" aria-current="page">Meet</a><a class="end" href="b-meet.html">See direction B</a></div></div>
+<header><div class="wrap"><a class="brand" href="a-home.html"><img src="../site/logo.png" alt="BUAI logo">BUAI Connect</a><nav aria-label="Main"><a href="a-meet.html" aria-current="page">Meet</a><a href="#">My matches</a><a href="#">Coffee chats</a><a href="#">Profile</a><a href="a-home.html#how">How it works</a></nav></div></header>
+<main><section class="finder"><div class="wrap"><div><h1>Who do you want to meet?</h1><form class="find" id="ask"><span id="glass"></span><input id="q" aria-label="Describe who you want to meet" placeholder="A junior who likes finance" autocomplete="off"><button class="btn">Search</button></form><div class="tries"><button type="button" data-try="Seniors in product">Seniors in product</button><button type="button" data-try="Healthcare and data science">Healthcare and data science</button><button type="button" data-try="Someone who studied abroad">Someone who studied abroad</button></div></div><div class="meter" id="meter"></div></div></section><div class="wrap"><div class="filters" id="filters"><div class="years" role="group" aria-label="Year"><button type="button" data-year="-1" aria-pressed="true">Everyone</button><button type="button" data-year="0" aria-pressed="false">Freshmen</button><button type="button" data-year="1" aria-pressed="false">Sophomores</button><button type="button" data-year="2" aria-pressed="false">Juniors</button><button type="button" data-year="3" aria-pressed="false">Seniors</button></div><select id="tag" aria-label="Filter by interest"><option value="">All interests</option><optgroup label="Industry"><option>Finance</option><option>Consulting</option><option>Tech</option><option>Healthcare</option><option>Entertainment</option><option>Social impact</option></optgroup><optgroup label="Role"><option>Product</option><option>Data science</option><option>Software</option><option>Marketing</option><option>Founder</option></optgroup><optgroup label="USC path"><option>PDP</option><option>Research</option><option>Study abroad</option><option>Minor</option></optgroup></select></div><div class="filters" id="results" hidden><h2>Search results</h2><button class="btn" id="everyone" type="button">Show everyone</button></div><div class="grid" id="people" aria-live="polite"></div></div></main>
+<footer><div class="edge" id="edge"></div><div class="wrap logos"><img src="../site/usc.png" alt="USC University of Southern California" width="250"><img src="../site/marshall.png" alt="USC Marshall School of Business" width="190"></div></footer>
+<script src="../site/match.js"></script><script src="../site/students.js"></script><script src="shared.js"></script><script src="arcade.js"></script><script src="a-entry.js"></script>
+<script>
+const n = UI.signedUp.length, total = UI.roster.length, left = UI.GOAL - n;
+document.querySelector('#glass').outerHTML = UI.icon('search');
+document.querySelector('#meter').innerHTML = `${Arcade.meter(n, total, UI.GOAL)}<div><h2>${left} more sign-ups until matching</h2><p>${n} of ${total} students are in. We'll email you when your match is ready.</p></div>`;
+document.querySelector('#edge').innerHTML = Arcade.frieze();
+UI.meetPage(list => list.map(entry).join('') + '<span class="blank"></span>'.repeat((12 - list.length % 12) % 12 % 4));
+</script>
+</body>
+</html>
