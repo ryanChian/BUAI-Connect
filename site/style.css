@@ -60,6 +60,7 @@ input[type=file]::file-selector-button{font:600 15px var(--sans);min-height:44px
 .set{display:flex;flex-wrap:wrap;gap:8px}
 .choice{min-height:44px;padding:0 16px;border:1px solid var(--mid);background:#fff}.choice:hover{border-color:var(--ink)}
 .choice[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.choice:disabled,.choice:disabled:hover{border-color:var(--rule);color:var(--gray);opacity:.7}
 .err{color:var(--cardinal);font-weight:600;margin-top:4px}
 .send{display:flex;gap:8px;margin-top:20px}
 
@@ -92,6 +93,7 @@ footer{background:#fff}footer img{display:block;height:auto}
 .tag.ind{background:var(--tint)}.tag.role{border-color:var(--c)}.tag.path{border-width:0;border-radius:0;box-shadow:inset 0 -2px 0 var(--c);padding-inline:3px}
 button.tag{position:relative}button.tag::after{content:"";position:absolute;inset:-9px -3px}button.tag:hover{background:var(--tint)}
 button.tag[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}button.tag.path[aria-pressed=true]{border-radius:3px 3px 0 0}
+button.tag:disabled{opacity:.45}button.tag:disabled:hover{background:none}button.tag.ind:disabled:hover{background:var(--tint)}
 button.tag:focus-visible{outline:3px solid #000;outline-offset:4px}
 .set:has(button.tag),dd:has(button.tag){gap:18px 12px;padding-block:9px}
 
