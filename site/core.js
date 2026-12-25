@@ -14,15 +14,19 @@ const QS = [
   'What do you want from a big or a little? For example: recruiting help, class advice, a friend in BUAI or regular check-ins.'
 ];
 const fresh = () => ({
-  role: 'student', done: false, me: { ind: [], role: [], path: [], want: [], link: '', photo: '' },
+  role: 'student', done: false, me: { ind: [], role: [], path: [], want: [], link: '', photo: '', email: '' },
   in: STUDENTS.filter(s => s.early).map(s => s.id), extra: [], phase: 'collect', pairs: [], kept: [], undo: [], flipped: [], opened: false,
   free: ['0-2', '1-1', '1-3', '2-2', '3-3', '4-1'], chats: [], msgs: {}, talk: [], chatting: false, reminded: false
 });
-let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', pickNode = '', demo = 'arjun', plan = null;
+let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', pickNode = '', demo = 'arjun', plan = null, emailDraft = null, firstLook = true;
 
 const roster = () => [...STUDENTS.map(p => p.id === ME ? { ...p, ...S.me } : p), ...MISSING, ...S.extra];
 const P = id => roster().find(p => p.id === id);
 const filled = p => p.id === ME ? S.done : S.in.includes(p.id);
+const isUscEmail = t => /^[^\s@]+@usc\.edu$/i.test(t || '');
+// Invented addresses for the sample students. Emails are shown on the director's pages only.
+const sampleEmail = p => `${p.name.toLowerCase().replace(/[^a-z]+/g, '.')}.sample@usc.edu`;
+const emailOf = p => p.id === ME ? S.me.email || (S.done ? '' : sampleEmail(p)) : S.extra.some(x => x.id === p.id) ? '' : sampleEmail(p);
 const ready = () => roster().filter(filled);
 const goal = () => Math.round(roster().length * GOAL / 33);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };

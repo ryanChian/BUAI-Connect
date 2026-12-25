@@ -21,6 +21,7 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Any older student can be a big for any younger one. Everyone except seniors gets a big. Everyone except freshmen gets at least one little.
 - Nobody requests a person by name.
 - Profiles show a photo, name, year, 3 or 4 tags and a LinkedIn link. No hobbies, no "ask me about", no job descriptions.
+- A USC email ending in @usc.edu is required. It is the first field in the profile form, and the AI questions ask for it first. Only the director's pages show it. Student cards, search and other students never do.
 - What a student wants from a big or little is required, and only their matches and the director see it.
 - Students who never sign up get reminders, then are placed anyway.
 - The director's main page shows only what needs him, with three suggestions per gap. All matches and the family tree are separate pages.
@@ -41,14 +42,16 @@ It should feel like USC Marshall: classic, calm and carefully made.
 
 **Type**
 - Serif for headings, names, notes and large numbers: Libre Caslon Display for page headings, Libre Caslon Text for the rest. Source Sans 3 for everything else.
+- The home page heading is Libre Caslon Condensed. Its two lines flip into place once when the page opens, unless the device is set to reduce motion.
 - Don't switch fonts or colors inside a heading. Only use real bold and italic fonts, never ones the browser makes up.
 - Use the real serif italic for class lines ("Freshman, class of 2030"), the line under a page heading, relationship words ("your big"), and short notes and captions. It is at least 16px.
 - Never use italics for body text, buttons, menus, tags or form labels, or for one word inside a heading.
 - How it works opens with a large first letter. It is the only one on the site.
 
 **Drawings and photos**
-- Line drawings only: a brick arcade with a bell tower, in thin, even lines. Small parts repeat in the footer strip, the sign-up arch and the match invitations.
-- No drawn people, stock photos or AI images. Students can upload their own photo. Until they do, their initials sit in an arched doorframe, never a circle.
+- The top of the home page is one wide sunset image of brick campus buildings and a clock tower. Don't stretch, recolor, redraw or tint it. The text sits in the open sky, or above the image on phones.
+- Everything else uses thin, even line drawings of arches: the footer strip, the sign-up arch and the match invitations.
+- No drawn people and no other photos. Students can upload their own photo. Until they do, their initials sit in an arched doorframe, never a circle.
 - Thin double lines open the main sections. The small gold ornament appears in the footer, on match cards and in the invitations.
 - The reveal is a set of invitations that open like doors. The slanted cuts and the lightning are gone.
 - Don't redraw, recolor or crop the USC, Marshall, BUAI or LinkedIn logos.
@@ -84,6 +87,7 @@ Run the checks with `node tests/matching.test.js`. They compare the solver with 
 - `site/arcade.js`: the line drawings
 - `site/match.js`: matching
 - `site/students.js`: 33 invented students
+- `site/hero.png`: the original home page image. `site/hero.webp` is the smaller copy the page uses.
 - `site/fonts/`: font files
 - `tests/matching.test.js`: matching checks
 - `licenses/`: licenses for the fonts and the Phosphor icons
@@ -92,6 +96,7 @@ It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html`
 
 ## What is simulated or missing
 
+- The sample students have invented emails with `.sample` in them. Nothing is sent to them.
 - No logins, database, emails, Zoom links or real replies. Changes save only in one browser.
 - AI features need the site to run as a Claude artifact with the `sample` capability. Elsewhere they fall back to keywords. The live AI answers have not been tested.
 - There is no Viterbi logo yet.
