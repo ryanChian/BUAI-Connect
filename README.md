@@ -8,4 +8,4 @@ A prototype of a big-little matching and coffee chat site for USC's Artificial I
 
 **Learn more:** [PROJECT.md](PROJECT.md) has the goals, design decisions, matching method, what is still simulated, and open questions.
 
-The BUAI, USC and Marshall logos belong to the university and need its approval before public use. Font licenses are in `licenses/`.
+The BUAI, USC and Marshall logos belong to the university and need its approval before public use. Font and icon licenses are in `licenses/`.
