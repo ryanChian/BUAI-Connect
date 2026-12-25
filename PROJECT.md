@@ -24,17 +24,41 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - What a student wants from a big or little is required, and only their matches and the director see it.
 - Students who never sign up get reminders, then are placed anyway.
 - The director's main page shows only what needs him, with three suggestions per gap. All matches and the family tree are separate pages.
+- The top of How it works explains what a big and a little are.
+- "Ryan Chian ’30" appears in small text at the bottom of every page.
 - Coffee chats: the site suggests a time and place (or Zoom), and both people confirm.
 - Mostly used on laptops, promoted through the BUAI newsletter.
 - A place for incoming freshmen to ask questions is a later idea, not part of this version.
 
 ## Look
 
-- Style references: Luma for the overall feel, ADPList for the directory, Linear for the director pages, a top bar and no sidebar like Partiful.
-- Not too white or blank. Uncrowded and easy to navigate.
-- Cardinal #8c1c13, gold #f7ce46, charcoal #353130, stone #ebe5e3. Headings in Libre Caslon Text, everything else in Figtree.
-- The slanted cuts come from the BUAI logo.
-- Two effects were inspired by React Bits (Agent Relay, Electric Logo). The code here was written from scratch: the score demo and family tree pulse, and the match reveal.
+It should feel like USC Marshall: classic, calm and carefully made.
+
+**Color**
+- Cardinal #990000, gold #ffcc00, black, white and grays. The page background is light gray.
+- Cardinal goes in the header, one main section and the key buttons. Gold is only for thin lines and small accents. No large yellow blocks, no pink, no brown.
+- The 15 tags are the only other colors on the site. The site has a light mode only.
+
+**Type**
+- Serif for headings, names, notes and large numbers: Libre Caslon Display for page headings, Libre Caslon Text for the rest. Source Sans 3 for everything else.
+- Don't switch fonts or colors inside a heading. Only use real bold and italic fonts, never ones the browser makes up.
+- Use the real serif italic for class lines ("Freshman, class of 2030"), the line under a page heading, relationship words ("your big"), and short notes and captions. It is at least 16px.
+- Never use italics for body text, buttons, menus, tags or form labels, or for one word inside a heading.
+- How it works opens with a large first letter. It is the only one on the site.
+
+**Drawings and photos**
+- Line drawings only: a brick arcade with a bell tower, in thin, even lines. Small parts repeat in the footer strip, the sign-up arch and the match invitations.
+- No drawn people, stock photos or AI images. Students can upload their own photo. Until they do, their initials sit in an arched doorframe, never a circle.
+- Thin double lines open the main sections. The small gold ornament appears in the footer, on match cards and in the invitations.
+- The reveal is a set of invitations that open like doors. The slanted cuts and the lightning are gone.
+- Don't redraw, recolor or crop the USC, Marshall, BUAI or LinkedIn logos.
+
+**Tags and cards**
+- Each tag has its own color and icon. A light fill means an industry, an outline means a role, and an underline means a USC path. They look the same on every page and are all defined in `site/tags.js`.
+- The student card is the same everywhere: doorframe, name, class line, then Industry, Role and USC path. The LinkedIn button is at the top right.
+
+**Writing**
+- Short, plain sentences a freshman can follow. Say "sign up" and "match", and avoid program jargon.
 
 ## Matching
 
@@ -53,9 +77,16 @@ Run the checks with `node tests/matching.test.js`. They compare the solver with 
 - `CLAUDE.md`: working rules Claude reads in this repo
 - `site/index.html`: page shell
 - `site/style.css`: all styles
-- `site/app.js`: pages, chats, AI calls, reveal
+- `site/core.js`: saved state and small helpers
+- `site/views.js`: what each page and dialog looks like, and most of the text
+- `site/app.js`: what buttons and forms do, and the AI calls
+- `site/tags.js`: the 15 tags, their colors and icons
+- `site/arcade.js`: the line drawings
 - `site/match.js`: matching
 - `site/students.js`: 33 invented students
+- `site/fonts/`: font files
+- `tests/matching.test.js`: matching checks
+- `licenses/`: licenses for the fonts and the Phosphor icons
 
 It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html` in a browser to run it.
 
@@ -73,11 +104,11 @@ It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html`
 - Will the program sponsor this, provide a roster, and approve use of the USC, Marshall and Viterbi logos? (professor)
 - Start matching at 85% of profiles, on a fixed date, or whichever comes first?
 - Should a student who never signed up be someone's only big?
-- Is the gold lightning in the reveal right for BUAI, or too much?
 
-## Design skills to add
+## Design skills used
 
 - Impeccable: https://github.com/pbakaus/impeccable
 - UI UX Pro Max: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - Taste skill: https://github.com/Leonxlnx/taste-skill
-- React Bits (a component library, not a plugin): https://reactbits.dev
+- Humanizer, for all the text
+- React Bits (a component library) inspired the moving line in the score demo and family tree. The code was written from scratch: https://reactbits.dev

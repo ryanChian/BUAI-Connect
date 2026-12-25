@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUAI Connect</title>
-<meta name="claude:search" content="A clickable prototype of a big-little matching and coffee chat site for a university program. Students build a tag-based profile with AI help, browse a directory, book chats and open an animated match reveal. A director view assigns unmatched students and shows families as a node graph. Cardinal, gold and charcoal with slanted cuts and serif headings. Mentor matching, buddy program, networking app.">
-<link rel="stylesheet" href="style.css"></head><body>
-<div class="proto"><div class="wrap"><span>Prototype with invented students</span><button data-a="role" data-r="student" id="r-student">Student</button><button data-a="role" data-r="director" id="r-director">Director</button><button class="end" data-a="skip" id="skip"></button><button data-a="reset">Start over</button></div></div>
+<meta name="claude:search" content="A clickable prototype of a big-little matching and coffee chat site for a university program. Students build a tag-based profile with AI help, browse a directory, set up chats and open their match like an invitation. A director view matches students who are left over and shows the family tree. Cardinal, gold and gray with line drawings of brick arches and Caslon headings. Mentor matching, buddy program, networking app.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto"><div class="wrap"><span>Prototype with invented students</span><button data-a="role" data-r="student" id="r-student">Student</button><button data-a="role" data-r="director" id="r-director">Director</button><button class="end" data-a="skip" id="skip"></button><button data-a="reset" id="reset">Start over</button></div></div>
 <header><div class="wrap"><a class="brand" href="#home"><img src="logo.png" alt="BUAI logo">BUAI Connect</a><nav id="nav" aria-label="Main"></nav></div></header>
 <main id="app"></main>
-<footer><div class="wrap"><img src="usc.png" alt="USC University of Southern California" width="250"><img src="marshall.png" alt="USC Marshall School of Business" width="215"></div></footer>
-<dialog id="dlg" aria-label="Details"><div class="in" id="dlgIn"></div></dialog><dialog id="reveal" aria-label="Your matches"><div class="in" id="revIn"></div></dialog><div id="toast" role="status" hidden></div>
-<script src="match.js"></script><script src="students.js"></script><script src="app.js"></script>
-</body></html>
+<footer><div class="edge" id="edge"></div><div class="wrap logos"><img src="usc.png" alt="USC University of Southern California" width="250"><img src="marshall.png" alt="USC Marshall School of Business" width="190"></div><div class="wrap sign"><div class="close" id="close"></div><p class="credit">Ryan Chian ’30</p></div></footer>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="in" id="dlgIn"></div></dialog>
+<dialog id="reveal" aria-labelledby="revT"><div class="in" id="revIn"></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="match.js"></script><script src="students.js"></script><script src="tags.js"></script><script src="arcade.js"></script><script src="core.js"></script><script src="views.js"></script><script src="app.js"></script>
+</body>
+</html>

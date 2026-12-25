@@ -22,6 +22,6 @@ const Tags = (() => {
   const look = t => `class="tag ${t.group}" style="--c:${t.color};--tint:${t.tint}"`;
   // The label on a card, and the same tag as a button that can be switched on.
   const tag = name => `<span ${look(ALL[name])}>${icon(ALL[name].icon)}${name}</span>`;
-  const choice = (name, on) => `<button type="button" ${look(ALL[name])} data-tag="${name}" aria-pressed="${!!on}">${icon(on ? CHECK : ALL[name].icon)}${name}</button>`;
+  const choice = (name, on, attrs) => `<button type="button" ${look(ALL[name])} ${attrs} aria-pressed="${!!on}">${icon(on ? CHECK : ALL[name].icon)}${name}</button>`;
   return { ALL, tag, choice, inGroup: g => Object.keys(ALL).filter(k => ALL[k].group === g) };
 })();
