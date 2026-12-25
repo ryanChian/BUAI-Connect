@@ -41,23 +41,26 @@ It should feel like USC Marshall: classic, calm and carefully made.
 - The 15 tags are the only other colors on the site. The site has a light mode only.
 
 **Type**
-- Serif for headings, names, notes and large numbers: Libre Caslon Display for page headings, Libre Caslon Text for the rest. Source Sans 3 for everything else.
-- The home page heading is Libre Caslon Condensed. Its two lines flip into place once when the page opens, unless the device is set to reduce motion.
-- Don't switch fonts or colors inside a heading. Only use real bold and italic fonts, never ones the browser makes up.
-- Use the real serif italic for class lines ("Freshman, class of 2030"), the line under a page heading, relationship words ("your big"), and short notes and captions. It is at least 16px.
-- Never use italics for body text, buttons, menus, tags or form labels, or for one word inside a heading.
+- Two fonts only. EB Garamond is for the site name, menu, headings, step titles, student names, initials and large numbers. Source Sans 3 is for everything else, including body text, buttons, forms, tags and small notes.
+- EB Garamond is always medium (500) with one letter spacing. Show importance with size. The sizes for the main heading, page heading, step title, student name and menu are set once, at the top of `site/style.css`.
+- The home page heading's two lines flip into place once when the page opens, unless the device is set to reduce motion.
+- Don't switch fonts or colors inside a heading. Only use real bold fonts, never ones the browser makes up. Don't use italics.
 - How it works opens with a large first letter. It is the only one on the site.
 
 **Drawings and photos**
 - The top of the home page is one wide sunset image of brick campus buildings and a clock tower. Don't stretch, recolor, redraw or tint it. The text sits in the open sky, or above the image on phones.
 - Everything else uses thin, even line drawings of arches: the footer strip, the sign-up arch and the match invitations.
 - No drawn people and no other photos. Students can upload their own photo. Until they do, their initials sit in an arched doorframe, never a circle.
-- Thin double lines open the main sections. The small gold ornament appears in the footer, on match cards and in the invitations.
+- Thin double lines open the main sections. The footer has one unbroken double line under the centered USC and Marshall logos. The small gold ornament appears on match cards and in the invitations.
 - The reveal is a set of invitations that open like doors. The slanted cuts and the lightning are gone.
 - Don't redraw, recolor or crop the USC, Marshall, BUAI or LinkedIn logos.
 
+**Layout**
+- Page content is centered, with equal space on the left and right. The logo, headings, buttons and sections start on the same left edge. Pages with a single narrow card, such as the profile questions, are centered as one column instead.
+
 **Tags and cards**
 - Each tag has its own color and icon. A light fill means an industry, an outline means a role, and an underline means a USC path. They look the same on every page and are all defined in `site/tags.js`.
+- Brandon Lee and Kyle Williams are examples on the home page only. They are not in the sample roster.
 - The student card is the same everywhere: doorframe, name, class line, then Industry, Role and USC path. The LinkedIn button is at the top right.
 
 **Writing**

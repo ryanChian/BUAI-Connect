@@ -619,4 +619,3 @@ window.claude
   })
   .catch(() => {});
 $('#edge').innerHTML = Arcade.frieze();
-$('#close').innerHTML = LINES + ORNAMENT + LINES;
