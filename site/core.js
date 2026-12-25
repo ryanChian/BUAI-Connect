@@ -4,19 +4,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() 
 const YEAR = ['Freshman', 'Sophomore', 'Junior', 'Senior'], YEARS = ['Freshmen', 'Sophomores', 'Juniors', 'Seniors'], CLASS_OF = [2030, 2029, 2028, 2027];
 const SET = {
   ind: Tags.inGroup('ind'), role: Tags.inGroup('role'), path: Tags.inGroup('path'),
-  want: ['Recruiting help', 'Class advice', 'A friend in BUAI', 'Regular check-ins']
+  want: ['Recruiting help', 'Class advice', 'A friend in BUAI', 'Regular check-ins', 'Resume feedback', 'Interview practice', 'Club advice', 'A study partner', 'Help settling in at USC']
 };
 const CAP = 4, GOAL = 28, ME = 'maya', KEY = 'buai-connect-2';
 const DAYS = ['Mon, Feb 1', 'Tue, Feb 2', 'Wed, Feb 3', 'Thu, Feb 4', 'Fri, Feb 5'], TIMES = ['10 am', '12 pm', '2 pm', '4 pm', '6 pm'], PLACES = ['Tutor Campus Center', 'Leavey Library', 'Fertitta Hall'];
-const QS = [
-  'What kind of work might you want to do after BUAI? A guess is fine.',
-  'Are you doing anything besides your major, or do you want to? For example: a minor, research, study abroad or a PDP (Progressive Degree Program).',
-  'What do you want from a big or a little? For example: recruiting help, class advice, a friend in BUAI or regular check-ins.'
-];
 const fresh = () => ({
   role: 'student', done: false, me: { ind: [], role: [], path: [], want: [], link: '', photo: '', email: '' },
   in: STUDENTS.filter(s => s.early).map(s => s.id), extra: [], phase: 'collect', pairs: [], kept: [], undo: [], flipped: [], opened: false,
-  free: ['0-2', '1-1', '1-3', '2-2', '3-3', '4-1'], chats: [], msgs: {}, talk: [], chatting: false, reminded: false
+  free: ['0-2', '1-1', '1-3', '2-2', '3-3', '4-1'], chats: [], msgs: {}, reminded: false
 });
 let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', pickNode = '', demo = 'arjun', plan = null, emailDraft = null, firstLook = true;
 
@@ -35,7 +30,7 @@ const mine = () => ({ bigs: S.pairs.filter(x => x.l === ME).map(x => P(x.b)), li
 
 const first = p => p.name.split(' ')[0], seed = id => [...id].reduce((a, c) => (a * 31 + c.charCodeAt()) >>> 0, 7);
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
-const low = t => t === 'PDP' ? t : t === 'A friend in BUAI' ? 'a friend in BUAI' : t === 'Founder' ? 'starting a company' : t.toLowerCase();
+const low = t => t[0].toLowerCase() + t.slice(1);
 const initials = p => p.name.split(' ').map(w => w[0]).slice(0, 2).join('');
 const classLine = p => `${YEAR[p.year]}, class of ${CLASS_OF[p.year]}`;
 const when = s => { const [i, j] = s.split('-'); return `${DAYS[i]} at ${TIMES[j]}`; };
