@@ -65,7 +65,7 @@ function draw() {
       if (e) e.tabIndex = -1;
     }
     e?.focus({ preventScroll: true });
-    if (e?.matches('#q, #a')) e.setSelectionRange(e.value.length, e.value.length);
+    if (e?.matches('#q, #a, #email')) e.setSelectionRange(e.value.length, e.value.length);
   }
   save();
 }
@@ -203,6 +203,8 @@ const mark = () => {
 const defaults = () => {
   const d = STUDENTS.find(s => s.id === ME);
   for (const k in SET) if (!S.me[k].length) S.me[k] = [...d[k]];
+  if (!isUscEmail(S.me.email)) S.me.email = sampleEmail(d);
+  emailDraft = null;
   S.done = true;
   S.chatting = false;
 };
@@ -244,6 +246,8 @@ const A = {
     found = null;
     draft = '';
     pickNode = '';
+    err = '';
+    emailDraft = null;
     go('home');
   },
   go: d => go(d.h),
@@ -273,10 +277,12 @@ const A = {
   talk: () => {
     S.chatting = true;
     S.talk = [];
+    err = '';
     go('profile');
-    setTimeout(() => $('#a')?.focus(), 60);
+    setTimeout(() => $('#a, #email')?.focus(), 60);
   },
   stop: () => {
+    err = '';
     S.chatting = false;
     S.talk = [];
     draw();
@@ -285,7 +291,7 @@ const A = {
     const a = S.me[d.k];
     S.me[d.k] = a.includes(d.t) ? a.filter(x => x !== d.t) : [...a, d.t];
     S.me.link = $('#link').value;
-    err = '';
+    if (err !== 'email') err = '';
     draw();
     $(`[data-k="${d.k}"][data-t="${d.t}"]`).focus();
   },
@@ -441,16 +447,39 @@ document.addEventListener('click', e => {
   if (b && !b.disabled) A[b.dataset.a](b.dataset, b);
   else if (e.target.tagName === 'DIALOG') e.target.close();
 });
+// The heading flips once. A redraw before it finishes keeps the animation.
+document.addEventListener('animationend', e => {
+  if (e.target.matches('.say h1 span:last-child')) firstLook = false;
+});
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-a]')) {
     e.preventDefault();
     A.node(e.target.dataset);
   }
 });
+// Keeps the typed text in the field either way, but only a real USC address is saved.
+function saveEmail() {
+  const t = $('#email').value.trim();
+  emailDraft = isUscEmail(t) ? null : $('#email').value;
+  err = isUscEmail(t) ? '' : 'email';
+  if (!err) S.me.email = t.toLowerCase();
+  return !err;
+}
+function showError() {
+  draw();
+  const g = $('#g-' + err);
+  g.scrollIntoView({ block: 'center' });
+  g.querySelector('input, button').focus({ preventScroll: true });
+}
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
   if (f.id === 'ask') find($('#q').value);
+  if (f.id === 'askEmail') {
+    if (!saveEmail()) return showError();
+    draw();
+    $('#a').focus();
+  }
   if (f.id === 'answer') {
     const t = $('#a').value.trim();
     if (!t) return;
@@ -463,14 +492,9 @@ document.addEventListener('submit', e => {
   }
   if (f.id === 'prof') {
     S.me.link = $('#link').value;
-    err = !S.me.ind.length && !S.me.role.length ? 'ind' : !S.me.want.length ? 'want' : '';
-    if (err) {
-      draw();
-      const g = $('#g-' + err);
-      g.scrollIntoView({ block: 'center' });
-      g.querySelector('button').focus({ preventScroll: true });
-      return;
-    }
+    const hasEmail = saveEmail();
+    err = !hasEmail ? 'email' : !S.me.ind.length && !S.me.role.length ? 'ind' : !S.me.want.length ? 'want' : '';
+    if (err) return showError();
     const was = S.done;
     S.done = true;
     if (was) {
@@ -491,6 +515,15 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') draft = e.target.value;
+  if (e.target.id === 'email') {
+    emailDraft = e.target.value;
+    if (err === 'email' && isUscEmail(emailDraft.trim())) {
+      err = '';
+      $('#email-err')?.remove();
+      e.target.removeAttribute('aria-invalid');
+      e.target.setAttribute('aria-describedby', 'email-note');
+    }
+  }
   if (e.target.id === 'link') {
     S.me.link = e.target.value;
     save();
@@ -563,7 +596,7 @@ addEventListener('hashchange', () => {
 function start(d) {
   try {
     const o = d?.S || JSON.parse(localStorage.getItem(KEY));
-    if (o?.pairs) S = { ...S, ...o };
+    if (o?.pairs) S = { ...S, ...o, me: { ...S.me, ...o.me } };
   } catch {}
   draft = d?.draft || '';
   S.chats.forEach(c => {
