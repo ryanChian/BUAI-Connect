@@ -56,7 +56,7 @@ function draw() {
   for (const r of ['student', 'director']) $('#r-' + r).setAttribute('aria-pressed', S.role === r);
   const sk = $('#skip');
   sk.textContent = dir ? 'Add sample sign-ups' : 'Skip to match day';
-  sk.hidden = dir ? ready().length >= 30 : S.phase === 'live';
+  sk.hidden = dir ? STUDENTS.every(s => S.in.includes(s.id)) : S.phase === 'live';
   $('#app').innerHTML = V[v]();
   if (was) {
     let e = $(was);
@@ -166,12 +166,14 @@ const mark = () => {
   S.undo.push(JSON.stringify([S.pairs, S.kept]));
   if (S.undo.length > 30) S.undo.shift();
 };
-const defaults = () => {
-  const d = STUDENTS.find(s => s.id === ME);
-  for (const k in SET) if (!S.me[k].length) S.me[k] = [...d[k]];
-  if (!isUscEmail(S.me.email)) S.me.email = sampleEmail(d);
-  emailDraft = null;
-  S.done = true;
+// After a profile is saved, drop pairs its year no longer allows. Once matches are out, fill the gaps right away.
+const settle = () => {
+  const old = JSON.stringify(S.pairs);
+  S.pairs = S.pairs.filter(x => P(x.b).year > P(x.l).year);
+  if (S.phase === 'live') S.pairs = Match.cover(roster(), S.pairs);
+  if (JSON.stringify(S.pairs) === old) return;
+  S.undo = [];
+  S.opened = false;
 };
 const run = () => {
   S.pairs = Match.match(ready());
@@ -191,12 +193,15 @@ const A = {
     go(d.r === 'director' ? 'needs' : S.done ? 'meet' : 'home');
   },
   skip: () => {
-    S.in = STUDENTS.filter(s => s.id !== ME).map(s => s.id);
+    if (S.role === 'student' && !S.done) {
+      go('profile');
+      return toast('Set up your profile first');
+    }
+    S.in = STUDENTS.map(s => s.id);
     if (S.role === 'director') {
       draw();
       return toast('Sample students added');
     }
-    defaults();
     if (S.phase === 'collect') run();
     S.pairs = Match.cover(roster(), S.pairs);
     S.phase = 'live';
@@ -244,9 +249,14 @@ const A = {
     if (!a.includes(d.t) && a.length >= PICKS) return;
     S.me[d.k] = a.includes(d.t) ? a.filter(x => x !== d.t) : [...a, d.t];
     S.me.link = $('#link').value;
-    if (err !== 'email') err = '';
+    if (SET[err]) err = '';
     draw();
     $(`[data-k="${d.k}"][data-t="${d.t}"]`).focus();
+  },
+  myYear: d => {
+    S.form.year = +d.y;
+    if (err === 'year' || err === 'want') err = '';
+    draw();
   },
   chat: d => {
     if (S.chats.some(c => c.id === d.id && c.st !== 'met')) {
@@ -328,7 +338,7 @@ const A = {
     b.disabled = true;
     b.textContent = 'Thinking';
     try {
-      const f = x => ({ year: YEAR[x.year], industries: x.ind, roles: x.role, path: x.path, wants: x.want });
+      const f = x => ({ year: YEAR[x.year], industries: x.ind, roles: x.role, path: x.path, [isHelper(x) ? 'canHelpWith' : 'wants']: x.want });
       const r = await ai(
         `Two students were matched as big and little. The reader: ${JSON.stringify(f(me))}. Their match, ${first(p)}: ${JSON.stringify(f(p))}. In at most 45 plain words, suggest two specific things to ask on a first coffee chat. Use only these facts. No markdown, no greeting, no dashes.`,
         { modelTier: 'default' },
@@ -381,7 +391,6 @@ const A = {
   release: releaseBox,
   sendReveal: () => {
     S.phase = 'live';
-    if (!S.done) defaults();
     $('#dlg').close();
     draw();
     toast('Matches sent (simulated)');
@@ -430,11 +439,15 @@ document.addEventListener('submit', e => {
   if (f.id === 'ask') find($('#q').value);
   if (f.id === 'prof') {
     S.me.link = $('#link').value;
-    const hasEmail = saveEmail();
-    err = !hasEmail ? 'email' : !S.me.ind.length && !S.me.role.length ? 'ind' : !S.me.want.length ? 'want' : '';
+    for (const k of ['firstName', 'lastName', 'preferredName']) S.form[k] = $('#' + k).value.trim();
+    const hasEmail = saveEmail(), W = S.form;
+    err = !W.firstName ? 'firstName' : !W.lastName ? 'lastName' : !hasEmail ? 'email' : W.year === null ? 'year' : !S.me.ind.length && !S.me.role.length ? 'ind' : !isHelper(W) && !S.me.want.length ? 'want' : '';
     if (err) return showError();
     const was = S.done;
+    if (S.me.year !== W.year) S.undo = [];
+    S.me = { ...S.me, ...W };
     S.done = true;
+    settle();
     if (was) {
       draw();
       toast('Profile saved');
@@ -453,6 +466,19 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') draft = e.target.value;
+  if (e.target.matches('[data-who]')) {
+    const k = e.target.id;
+    S.form[k] = e.target.value;
+    if (err === k && e.target.value.trim()) {
+      err = '';
+      $(`#${k}-err`)?.remove();
+      e.target.removeAttribute('aria-invalid');
+      e.target.removeAttribute('aria-describedby');
+    }
+    $('#preview').innerHTML = preview();
+    $('.photo .face').outerHTML = face(self(S.form), 'big');
+    save();
+  }
   if (e.target.id === 'email') {
     emailDraft = e.target.value;
     if (err === 'email' && isUscEmail(emailDraft.trim())) {
@@ -523,6 +549,8 @@ $('#reveal').addEventListener('close', () => draw());
 addEventListener('hashchange', () => {
   found = null;
   filterOpen = false;
+  // Leaving a saved profile drops name and year changes that weren't saved.
+  if (S.done) S.form = { firstName: S.me.firstName, lastName: S.me.lastName, preferredName: S.me.preferredName, year: S.me.year };
   draw();
   scrollTo(0, 0);
   const h = $('#app h1');
@@ -534,9 +562,9 @@ addEventListener('hashchange', () => {
 function start(d) {
   try {
     const o = d?.S || JSON.parse(localStorage.getItem(KEY));
-    if (o?.pairs) S = { ...S, ...o, me: { ...S.me, ...o.me } };
-    // Profiles saved before the limit may hold more choices.
-    for (const k in SET) S.me[k] = S.me[k].slice(0, PICKS);
+    if (o?.pairs) S = { ...S, ...o, form: { ...S.form, ...o.form }, me: { ...S.me, ...o.me } };
+    // Saved profiles may hold choices that were removed, or more than the limit.
+    for (const k in SET) S.me[k] = S.me[k].filter(t => SET[k].includes(t)).slice(0, PICKS);
   } catch {}
   draft = d?.draft || '';
   S.chats.forEach(c => {

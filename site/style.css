@@ -3,6 +3,7 @@
 /* 1. Fonts and tokens */
 @font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 :root{
   color-scheme:light;
   --cardinal:#990000;--cardinal-dark:#7a0000;--gold:#ffcc00;--ink:#1c1c1c;--dark:#454545;--gray:#595959;--mid:#767676;--rule:#ccc;--pale:#f1f1f1;
@@ -53,7 +54,8 @@ p{text-wrap:pretty;max-width:68ch}
 .btn:disabled,.btn:disabled:hover{background:#e2e2e2;border-color:#e2e2e2;color:var(--gray)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 input:not([type=file]),select{min-height:48px;width:100%;border:1px solid var(--mid);background:#fff;padding:0 14px}
-input::placeholder{color:var(--gray);opacity:1}
+/* Suggestions are italic and lighter than typed text. */
+input::placeholder,.suggestion{color:var(--mid);font-family:var(--sans);font-style:italic;letter-spacing:0;opacity:1}
 input[type=file]{width:100%;font-size:var(--t-sm);min-height:48px}
 input[type=file]::file-selector-button{font:600 15px var(--sans);min-height:44px;padding:0 16px;margin-right:12px;border:1px solid var(--mid);background:#fff;color:var(--ink);cursor:pointer}
 .f,legend{display:block;font-weight:600;padding:0}.f{margin:22px 0 6px}
@@ -159,7 +161,7 @@ button.tag:focus-visible{outline:3px solid #000;outline-offset:4px}
 
 /* 12. Meet */
 .find{display:flex;margin-top:22px;background:#fff;color:var(--ink)}.find .icon{align-self:center;margin-left:16px;color:var(--gray)}.find input{flex:1;border:0;background:none;min-height:54px;outline-offset:-3px}.find .btn{margin:4px;min-height:46px}
-.tries{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.tries button{background:none;border:0;color:#fff;padding:0;min-height:44px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-decoration-thickness:1px;text-underline-offset:5px}.tries button:hover{text-decoration-color:#fff}
+.tries{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.tries button{font-style:italic;background:none;border:0;color:#fff;padding:0;min-height:44px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-decoration-thickness:1px;text-underline-offset:5px}.tries button:hover{text-decoration-color:#fff}
 .filters{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 32px;padding-bottom:20px}
 .years{display:flex;flex-wrap:wrap;gap:0 26px}.years button{background:none;border:0;border-bottom:2px solid transparent;padding:0;min-height:44px;font-weight:600;color:var(--gray)}.years button:hover{color:var(--ink)}.years button[aria-pressed=true]{color:var(--ink);border-color:var(--cardinal)}
 .pickone{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.pickone .btn{min-height:44px;padding:0 16px}.pickone [aria-expanded=true] .icon{transform:rotate(180deg)}
@@ -175,10 +177,11 @@ button.tag:focus-visible{outline:3px solid #000;outline-offset:4px}
 .free td,.free tbody th{border-top:1px solid var(--rule)}.free td+td,.free th+td{border-left:1px solid var(--rule);padding:0}
 .free button{display:block;width:100%;height:50px;border:0;background:#fff;font-weight:600}.free button:hover{background:var(--pale)}.free [aria-pressed=true]{color:var(--cardinal);background:#fff;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px var(--cardinal)}.free button:focus-visible{outline-offset:-4px}
 .sides{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;align-items:start}.sides aside{position:sticky;top:104px}.sides aside h2{margin-bottom:14px}.sides aside>.note{margin-top:12px}
-.sheet{padding:32px}.photo{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:center;padding-bottom:26px}.photo label{display:block;font-weight:600;margin:14px 0 4px}
+.sheet{padding:32px}.photo{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:center;padding-bottom:26px}.photo label{display:block;font-weight:600;margin:0 0 4px}
 .sheet fieldset{border-top:1px solid var(--rule);padding:22px 0}.sheet legend{float:left;width:100%;font-size:19px}.sheet legend+*{clear:both}.sheet .set{padding-top:12px}.sheet .f{border-top:1px solid var(--rule);margin-top:0;padding-top:22px}
 .email{padding-bottom:26px}.email .f{margin-top:0}.beside{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.beside input{flex:0 1 290px;width:auto}.beside [aria-invalid]{border-color:var(--cardinal);box-shadow:inset 0 0 0 1px var(--cardinal)}.beside .err{margin:0}.hint{margin-top:6px;font-size:16px;color:var(--gray)}
-.sheet .email .f{border:0;padding:0}
+.sheet .email .f,.sheet .names .f{border:0;padding:0}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:22px}.names [aria-invalid]{border-color:var(--cardinal);box-shadow:inset 0 0 0 1px var(--cardinal)}
 .sheet .photo{border-top:1px solid var(--rule);padding-top:26px}
 .talk{display:grid;gap:14px}.talk .me{border-left:1px solid var(--cardinal);padding-left:16px;overflow-wrap:anywhere}
 
@@ -231,7 +234,7 @@ dialog{border:0;padding:0;color:var(--ink)}
   .demo{padding:20px 16px;gap:28px}.relay{grid-template-columns:72px 28px minmax(0,1fr)}.hub .face{width:56px;height:56px}.ends button{padding:0 10px;gap:10px}.ends .num{font-size:28px}
   .sheet{padding:22px}.photo{gap:18px}.kin{grid-template-columns:minmax(0,1fr)}.need{padding:20px}
   .lines-list li{gap:12px 14px}.lines-list .acts{grid-column:2}.free th{padding:10px 2px;font-size:15px}
-  .table th,.table td{padding:12px 14px}.table td:last-child{white-space:nowrap}.all thead{display:none}.all,.all tbody,.all tr,.all th,.all td{display:block}.beside input{flex-basis:100%}.all tr{padding:14px 0}.unsigned td:last-child::before{content:"Reminder: "}.all tbody tr+tr{border-top:1px solid var(--rule)}.all tbody tr>*{border:0!important;padding-block:5px}
+  .table th,.table td{padding:12px 14px}.table td:last-child{white-space:nowrap}.all thead{display:none}.all,.all tbody,.all tr,.all th,.all td{display:block}.beside input{flex-basis:100%}.names{grid-template-columns:minmax(0,1fr)}.all tr{padding:14px 0}.unsigned td:last-child::before{content:"Reminder: "}.all tbody tr+tr{border-top:1px solid var(--rule)}.all tbody tr>*{border:0!important;padding-block:5px}
   #dlg .in{padding:22px}.invite{width:240px;height:320px}.cover{width:240px;height:320px}#reveal .in{justify-content:flex-start}
 }
 @media(max-width:620px){.grid,.rules{grid-template-columns:minmax(0,1fr)}.grid{gap:16px}}
