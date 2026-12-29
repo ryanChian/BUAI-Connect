@@ -21,9 +21,12 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Any older student can be a big for any younger one. Everyone except seniors gets a big. Everyone except freshmen gets at least one little.
 - Nobody requests a person by name.
 - Profiles show a photo, name, year, 3 or 4 tags and a LinkedIn link. No hobbies, no "ask me about", no job descriptions.
-- A USC email ending in @usc.edu is required. It is the first field in the profile form. Only the director's pages show it. Student cards, search and other students never do.
+- A USC email ending in @usc.edu is required. Only the director's pages show it. Student cards, search and other students never do.
 - Students can pick up to 3 choices in each group: industries, roles, USC paths and what they want. Without a limit, someone who picked everything would match with everyone. The limit is `PICKS` in `site/core.js`.
-- What a student wants from a big or little has 9 choices, set in `site/core.js`. It is required, and only their matches and the director see it.
+- The profile form starts empty. Students enter a first name, last name, optional preferred name, USC email and year. Cards show the preferred name when there is one. Someone joins the roster when they save their profile.
+- Freshmen and sophomores must answer "What do you want from a Big?" Juniors and seniors get "What can you help a Little with?" instead, and it is optional. Both use the same 9 choices in `site/core.js`, so a want can match an offer. Only their matches and the director see the answer.
+- Industries are limited to ones that suit AI for Business careers.
+- Search suggestions start with "Someone who".
 - Students who never sign up get reminders, then are placed anyway.
 - The director's main page shows only what needs him, with three suggestions per gap. All matches and the family tree are separate pages.
 - The top of How it works explains what a big and a little are.
@@ -39,13 +42,13 @@ It should feel like USC Marshall: classic, calm and carefully made.
 **Color**
 - Cardinal #990000, gold #ffcc00, black, white and grays. The page background is light gray.
 - Cardinal goes in the header, one main section and the key buttons. Gold is only for thin lines and small accents. No large yellow blocks, no pink, no brown.
-- The 51 tags are the only other colors on the site. The site has a light mode only.
+- The 45 tags are the only other colors on the site. The site has a light mode only.
 
 **Type**
 - Two fonts only. EB Garamond is for the site name, menu, headings, step titles, student names, initials and large numbers. Source Sans 3 is for everything else, including body text, buttons, forms, tags and small notes.
 - EB Garamond is always medium (500) with one letter spacing. Show importance with size. The sizes for the main heading, page heading, step title, student name and menu are set once, at the top of `site/style.css`.
 - The home page heading's two lines flip into place once when the page opens, unless the device is set to reduce motion.
-- Don't switch fonts or colors inside a heading. Only use real bold fonts, never ones the browser makes up. Don't use italics.
+- Don't switch fonts or colors inside a heading. Only use real bold fonts, never ones the browser makes up. Use italics only for suggestions, such as placeholder text, in the gray `--mid`. Typed text is regular and dark. A suggestion is never a prefilled value.
 - How it works opens with a large first letter. It is the only one on the site.
 
 **Drawings and photos**
@@ -74,7 +77,7 @@ The code is in `site/match.js`. It is maximum weight bipartite matching, solved 
 - Score out of 100: career interests 45, what they want from it 35, USC path 20. These weights are a first guess.
 - Every big gets a first little before anyone gets a second.
 - Very poor pairs cost extra, so one person isn't given a bad match to raise the total.
-- Matching opens at about 85% of the roster (28 of 33 in the sample).
+- Matching opens at about 85% of the roster (28 of 33 in the sample, counting the person using it).
 
 Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes.
 
@@ -87,10 +90,10 @@ Run the checks with `node tests/matching.test.js`. They compare the solver with 
 - `site/core.js`: saved state and small helpers
 - `site/views.js`: what each page and dialog looks like, and most of the text
 - `site/app.js`: what buttons and forms do, and the AI calls
-- `site/tags.js`: the 51 tags (22 industries, 16 roles, 13 USC paths), their colors and icons
+- `site/tags.js`: the 45 tags (16 industries, 16 roles, 13 USC paths), their colors and icons
 - `site/arcade.js`: the line drawings
 - `site/match.js`: matching
-- `site/students.js`: 33 invented students
+- `site/students.js`: 32 invented students
 - `site/hero.png`: the original home page image. `site/hero.webp` is the smaller copy the page uses.
 - `site/fonts/`: font files
 - `tests/matching.test.js`: matching checks
