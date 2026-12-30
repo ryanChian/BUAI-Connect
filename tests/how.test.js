@@ -34,8 +34,8 @@ const best = page.DEMO.opts.map(by).sort((a, b) => Match.score(me, b) - Match.sc
 const LABELS = ['Career interests', 'What Priya needs help with', "What they're doing at USC"];
 const LINES = {
   arjun: ["They're both interested in consulting, healthcare and data science.", 'Arjun can help with class advice and regular check-ins.', "They're both doing research."],
-  sam: ["They're both interested in consulting.", 'They both want class advice and regular check-ins.', "They don't have any of these in common."],
-  dev: ["They're both interested in data science.", 'They both want class advice.', "They don't have any of these in common."]
+  will: ["They're both interested in consulting and data science.", 'Will can help with class advice.', "They don't have any of these in common."],
+  zara: ["They're both interested in consulting and healthcare.", 'Zara can help with class advice.', "They don't have any of these in common."]
 };
 for (const id of page.DEMO.opts) {
   const rows = page.parts(me, by(id)), total = Match.score(me, by(id));
@@ -44,6 +44,9 @@ for (const id of page.DEMO.opts) {
   page.pick(id);
   const shown = text(page.relay());
   assert(shown.includes(`${total} out of 100 ${best.name.split(' ')[0]} is the best fit of the three.`), `${id}: total and best fit`);
+  assert(by(id).year >= 2, `${id}: only juniors and seniors say what they can help with`);
+  const shared = ['ind', 'role', 'want', 'path'].reduce((n, k) => n + Match.both(me[k], by(id)[k]).length, 0);
+  assert.equal(page.relay().match(/class="lit"/g).length, shared, `${id}: one line for each thing they share`);
   rows.forEach((r, i) => assert(shown.includes(`${LABELS[i]} ${r[1]} of ${r[2]} ${LINES[id][i]}`), `${id}: ${LABELS[i]}`));
   console.log(`How it works, Priya and ${id}: ${total} = ${rows.map(r => r[1]).join(' + ')}`);
 }
