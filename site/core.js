@@ -10,16 +10,16 @@ const SET = {
 };
 // A student can pick up to PICKS choices in each group of the profile form.
 const PICKS = 3;
-const CAP = 4, GOAL = 28, ME = 'me', KEY = 'buai-connect-3';
+const CAP = 4, GOAL = 28, ME = 'me', KEY = 'buai-connect-4';
 const DAYS = ['Mon, Feb 1', 'Tue, Feb 2', 'Wed, Feb 3', 'Thu, Feb 4', 'Fri, Feb 5'], TIMES = ['10 am', '12 pm', '2 pm', '4 pm', '6 pm'], PLACES = ['Tutor Campus Center', 'Leavey Library', 'Fertitta Hall'];
 const WHO = { firstName: '', lastName: '', preferredName: '', year: null };
 // S.form holds the name and year as they are typed. They move to S.me when the profile is saved.
 const fresh = () => ({
   role: 'student', done: false, form: { ...WHO }, me: { ...WHO, ind: [], role: [], path: [], want: [], help: [], link: '', photo: '', email: '' },
-  in: STUDENTS.filter(s => s.early).map(s => s.id), extra: [], phase: 'collect', pairs: [], kept: [], undo: [], flipped: [], opened: false,
+  in: STUDENTS.filter(s => s.early).map(s => s.id), extra: [], phase: 'collect', pairs: [], undo: [], opened: false,
   free: ['0-2', '1-1', '1-3', '2-2', '3-3', '4-1'], chats: [], msgs: {}, reminded: false
 });
-let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', pickNode = '', demo = 'arjun', plan = null, emailDraft = null, firstLook = true;
+let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', demo = 'arjun', plan = null, emailDraft = null, firstLook = true;
 
 // Juniors and seniors are asked what they can help a little with. Everyone younger is asked what they want from a big.
 const isHelper = p => p.year >= 2;
@@ -28,17 +28,23 @@ const self = (who = S.me) => {
   const called = (who.preferredName || who.firstName).trim(), me = { ...S.me, ...who };
   return { ...me, id: ME, chats: 0, called, name: `${called} ${who.lastName.trim()}`.trim(), want: isHelper(me) ? me.help : me.want };
 };
-const roster = () => [...(S.done ? [self()] : []), ...STUDENTS, ...MISSING, ...S.extra];
+const roster = () => [...(S.done ? [self()] : []), ...STUDENTS, ...S.extra];
 const P = id => id === ME ? self() : roster().find(p => p.id === id);
 const filled = p => p.id === ME ? S.done : S.in.includes(p.id);
 const isUscEmail = t => /^[^\s@]+@usc\.edu$/i.test(t || '');
 // Invented addresses for the sample students. Emails are shown on the director's pages only.
 const sampleEmail = p => `${p.name.toLowerCase().replace(/[^a-z]+/g, '.')}.sample@usc.edu`;
 const emailOf = p => p.id === ME ? S.me.email : S.extra.some(x => x.id === p.id) ? '' : sampleEmail(p);
+// Only students with a finished profile are matched, shown on Meet or put on the family map.
 const ready = () => roster().filter(filled);
 const goal = () => Math.round(roster().length * GOAL / 33);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const load = p => p.chats + S.chats.filter(c => c.id === p.id && c.st !== 'met').length, full = p => load(p) >= CAP;
+const waiting = () => roster().filter(p => !filled(p));
+const gaps = () => Match.gaps(ready(), S.pairs);
+const hasMatch = () => S.pairs.some(x => x.l === ME || x.b === ME);
+// The director sees the map once matching has run. Students see it after match day, once they've opened their invitations.
+const canSeeMap = () => S.role === 'director' ? S.phase !== 'collect' : S.done && S.phase === 'live' && (S.opened || !hasMatch());
 const mine = () => ({ bigs: S.pairs.filter(x => x.l === ME).map(x => P(x.b)), littles: S.pairs.filter(x => x.b === ME).map(x => P(x.l)) });
 
 const first = p => p.called || p.name.split(' ')[0], seed = id => [...id].reduce((a, c) => (a * 31 + c.charCodeAt()) >>> 0, 7);

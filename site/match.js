@@ -54,13 +54,11 @@
   }
 
   // Best people for one gap: spare capacity first, then fit, closest cohort and fewest matches so far.
-  // Two students without profiles are kept apart where possible.
-  const empty = p => !(p.ind || []).length && !(p.role || []).length;
   function suggest(people, pairs, id, need, n = 3) {
     const me = people.find(p => p.id === id), k = need === 'big' ? 'b' : 'l';
     return people.filter(p => need === 'big' ? p.year > me.year : p.year < me.year)
       .filter(p => !pairs.some(x => need === 'big' ? x.l === id && x.b === p.id : x.b === id && x.l === p.id))
-      .map(p => ({ p, v: score(me, p) - (empty(me) && empty(p) ? 60 : 0) - 30 * load(pairs, k, p.id) - 4 * Math.abs(p.year - me.year) - 8 * (load(pairs, 'l', p.id) + load(pairs, 'b', p.id)) }))
+      .map(p => ({ p, v: score(me, p) - 30 * load(pairs, k, p.id) - 4 * Math.abs(p.year - me.year) - 8 * (load(pairs, 'l', p.id) + load(pairs, 'b', p.id)) }))
       .sort((a, b) => b.v - a.v).slice(0, n).map(x => x.p);
   }
 

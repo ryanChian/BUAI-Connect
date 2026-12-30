@@ -13,8 +13,8 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 
 1. A student fills out one profile form and picks their own tags. There is no AI question flow.
 2. The Meet page opens. Students browse, message and book coffee chats while matching waits for enough profiles.
-3. Once enough profiles are in, the director runs matching, fills any gaps and sends the reveal email.
-4. Students open their match in the reveal.
+3. Once enough profiles are in, the director runs matching, changes any match they want to and sends the match reveal.
+4. Students open their match in the reveal. After that they can explore the family map.
 
 ## Decisions so far
 
@@ -27,13 +27,29 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Freshmen and sophomores must answer "What do you want from a Big?" Juniors and seniors get "What can you help a Little with?" instead, and it is optional. Both use the same 9 choices in `site/core.js`, so a want can match an offer. Only their matches and the director see the answer.
 - Industries are limited to ones that suit AI for Business careers.
 - Search suggestions start with "Someone who".
-- Students who never sign up get reminders, then are placed anyway.
-- The director's main page shows only what needs him, with three suggestions per gap. All matches and the family tree are separate pages.
+- Only students with a finished profile get matched. Everyone else gets reminders. Someone who finishes after matching shows "Needs a big" until the director picks one.
+- The director has two pages: All matches and Family map. A bar on top of All matches shows how many signed up, emails a reminder to the rest, uploads a roster, and runs matching. After matching, that button becomes "Send match reveal".
+- If a change leaves someone without a big or a little, a short note appears beside their name. Matches show a score but are never called weak or poor.
 - The top of How it works explains what a big and a little are.
 - "Ryan Chian ’30" appears in small text at the bottom of every page.
 - Coffee chats: the site suggests a time and place (or Zoom), and both people confirm.
 - Mostly used on laptops, promoted through the BUAI newsletter.
 - A place for incoming freshmen to ask questions is a later idea, not part of this version.
+
+## Family map
+
+- A family is one senior and everyone below them, named after the senior ("Mei’s family"). If the person at the top isn't a senior, it is named after them.
+- Each student is in one family. With two bigs, they stay with the first big's family. The second big is a dashed line, or a dashed line to a small label when that big is in another family.
+- Three levels: all families (name, number of students and a small outline), one family (a row for each class), and one student (their bigs and littles stand out, and a card opens beside the map).
+- A line from a big to a little never passes through a student or a name. If it skips a class, it gets its own empty column.
+- Shared interests is off by default. It only draws lines from the chosen student to students in view who share an industry or role, never for everyone at once.
+- No ratings, rankings or rivals.
+- The director sees the map once matching has run. Students see it after match day, once they've opened their invitations, and start on their own family.
+- Students get "Set up a coffee chat" and "Message" on the card. Only the director sees an email address or an Email button.
+- Links: `#families`, `#family-mei` and `#student-arjun`. Two students with the same first name get a last initial, like `#student-ana-p`.
+- Families and positions are worked out from the people and their pairs, so adding a student never means editing the layout.
+- The movement is modeled on Ryan's tech atlas: https://trojanhorse.blog/tech-atlas.html
+- With 40 families, names stay readable, so the overview may be taller than the screen. People drag to see the rest, or use full screen.
 
 ## Look
 
@@ -79,7 +95,9 @@ The code is in `site/match.js`. It is maximum weight bipartite matching, solved 
 - Very poor pairs cost extra, so one person isn't given a bad match to raise the total.
 - Matching opens at about 85% of the roster (28 of 33 in the sample, counting the person using it).
 
-Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes.
+Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes. They also run `tests/families.test.js`, which checks that every student is in exactly one family and that nothing on the map overlaps, with 33 students, 160 students and 300 random cases.
+
+To see the site with 160 made-up students, run `node tests/serve-160.js` and open http://localhost:8160.
 
 ## Files
 
@@ -93,11 +111,19 @@ Run the checks with `node tests/matching.test.js`. They compare the solver with 
 - `site/tags.js`: the 45 tags (16 industries, 16 roles, 13 USC paths), their colors and icons
 - `site/arcade.js`: the line drawings
 - `site/match.js`: matching
-- `site/students.js`: 32 invented students
+- `site/students.js`: 32 invented students, all with full profiles. The person using the site is the 33rd.
+- `site/families.js`: works out the families and where everything sits on the map
+- `site/mapscene.js`: draws the map
+- `site/mapcamera.js`: dragging, zooming and flights
+- `site/map.js`: the map's controls, links, card, search and list
+- `site/d3.min.js`: a saved copy of d3 7.9.0, for zooming and the tree layout
 - `site/hero.png`: the original home page image. `site/hero.webp` is the smaller copy the page uses.
 - `site/fonts/`: font files
-- `tests/matching.test.js`: matching checks
-- `licenses/`: licenses for the fonts and the Phosphor icons
+- `tests/matching.test.js`: matching checks, which also run the family checks
+- `tests/families.test.js`: family and layout checks
+- `tests/students-160.js`: 160 made-up students, never loaded by the site
+- `tests/serve-160.js`: opens the site with those 160 students
+- `licenses/`: licenses for the fonts, the Phosphor icons and d3
 
 It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html` in a browser to run it.
 
@@ -115,7 +141,6 @@ It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html`
 - Do new matches replace the fall retreat families? (professor)
 - Will the program sponsor this, provide a roster, and approve use of the USC, Marshall and Viterbi logos? (professor)
 - Start matching at 85% of profiles, on a fixed date, or whichever comes first?
-- Should a student who never signed up be someone's only big?
 
 ## Design skills used
 
@@ -123,4 +148,4 @@ It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html`
 - UI UX Pro Max: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - Taste skill: https://github.com/Leonxlnx/taste-skill
 - Humanizer, for all the text
-- React Bits (a component library) inspired the moving line in the score demo and family tree. The code was written from scratch: https://reactbits.dev
+- React Bits (a component library) inspired the moving line in the score demo. The code was written from scratch: https://reactbits.dev

@@ -29,13 +29,14 @@ will|Will Donovan|3|Finance,Consulting,Aerospace|Data science,Strategy|PDP,Case 
 aisha|Aisha Bello|3|Tech,Startups|Product,Founder,Operations|Minor,Internship|Recruiting help,A friend in BUAI,Resume feedback|2|1
 diego|Diego Ramos|3|Entertainment,Media|Marketing,Product,Sales|Study abroad,Athletics|A friend in BUAI,Regular check-ins,Club advice|0|0
 mei|Mei Zhang|3|Healthcare,Tech,Biotech|Data science,Software,Machine learning|PDP,Research,Double major|Class advice,Recruiting help|1|1
-jack|Jack Sullivan|3|Tech,Aerospace,Startups|Marketing,Founder,Cybersecurity|Minor,Campus job|A friend in BUAI,Recruiting help|0|1`;
+jack|Jack Sullivan|3|Tech,Aerospace,Startups|Marketing,Founder,Cybersecurity|Minor,Campus job|A friend in BUAI,Recruiting help|0|1
+riley|Riley Stone|0|Tech,Aerospace|Cybersecurity,Software|Clubs,Hackathons|Recruiting help,Help settling in at USC|0|0
+nico|Nico Bianchi|1|Tech,Startups|Founder,Marketing|Minor,Internship|A friend in BUAI,Recruiting help|1|0
+jade|Jade Williams|2|Healthcare,Biotech|Data science,Data analytics|Research,Double major|Class advice,A study partner,Resume feedback|1|0`;
   const cut = s => s ? s.split(',') : [];
   const list = rows.split('\n').map(r => {
     const [id, name, year, ind, role, path, want, chats, early] = r.split('|');
     return { id, name, year: +year, ind: cut(ind), role: cut(role), path: cut(path), want: cut(want), chats: +chats, early: early === '1' };
   });
-  const missing = [['riley', 'Riley Stone', 0], ['nico', 'Nico Bianchi', 1], ['jade', 'Jade Williams', 2]]
-    .map(([id, name, year]) => ({ id, name, year, ind: [], role: [], path: [], want: [], chats: 0 }));
-  if (typeof module !== 'undefined') module.exports = { list, missing }; else { root.STUDENTS = list; root.MISSING = missing; }
+  if (typeof module !== 'undefined') module.exports = { list }; else root.STUDENTS = list;
 })(this);
