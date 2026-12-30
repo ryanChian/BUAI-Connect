@@ -19,7 +19,7 @@ const fresh = () => ({
   in: STUDENTS.filter(s => s.early).map(s => s.id), extra: [], phase: 'collect', pairs: [], undo: [], opened: false,
   free: ['0-2', '1-1', '1-3', '2-2', '3-3', '4-1'], chats: [], msgs: {}, reminded: false
 });
-let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', demo = 'arjun', plan = null, emailDraft = null, firstLook = true;
+let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', demo = 'james', plan = null, emailDraft = null, firstLook = true;
 
 // Juniors and seniors are asked what they can help a little with. Everyone younger is asked what they want from a big.
 const isHelper = p => p.year >= 2;

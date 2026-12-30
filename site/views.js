@@ -41,7 +41,15 @@ function meter() {
 }
 
 // How it works: pick a possible big and see where the points come from.
-const DEMO = { me: 'priya', opts: ['arjun', 'will', 'zara'] };
+// These four are only examples, so they aren't in the sample roster.
+const DEMO = {
+  little: { name: 'Emily Carter', year: 0, ind: ['Consulting', 'Healthcare'], role: ['Data science'], path: ['Research'], want: ['Class advice', 'Regular check-ins'] },
+  bigs: [
+    { id: 'james', name: 'James Miller', year: 2, ind: ['Healthcare', 'Consulting'], role: ['Data science'], path: ['PDP', 'Research', 'Clubs'], want: ['Class advice', 'Regular check-ins'] },
+    { id: 'william', name: 'William Davis', year: 3, ind: ['Finance', 'Consulting', 'Aerospace'], role: ['Data science', 'Strategy'], path: ['PDP', 'Case competitions'], want: ['Recruiting help', 'Class advice', 'Interview practice'] },
+    { id: 'sarah', name: 'Sarah Thompson', year: 2, ind: ['Consulting', 'Healthcare'], role: ['Marketing', 'Strategy'], path: ['PDP', 'Internship'], want: ['Recruiting help', 'Class advice', 'Resume feedback'] }
+  ]
+};
 const parts = (a, b) => {
   const i = Match.both(a.ind, b.ind), r = Match.both(a.role, b.role), w = Match.both(a.want, b.want), p = Match.both(a.path, b.path);
   const jobs = [...i, ...r].map(low), needs = list(w.map(low)), none = 'They don’t have any of these in common.';
@@ -58,7 +66,7 @@ const strands = (from, to, n) => Array.from({ length: n }, (_, i) => {
   return `M0 ${from}C55 ${from + bend} 65 ${to + bend} 120 ${to}`;
 });
 const relay = () => {
-  const base = id => STUDENTS.find(p => p.id === id), me = base(DEMO.me), O = DEMO.opts.map(base), pick = base(demo), T = O.length * ROW;
+  const me = DEMO.little, O = DEMO.bigs, pick = O.find(o => o.id === demo), T = O.length * ROW;
   const best = O.reduce((x, o) => Match.score(me, o) > Match.score(me, x) ? o : x);
   const lines = o => strands(T / 2, (O.indexOf(o) + .5) * ROW, Object.values(share(me, o)).flat().length);
   const rest = O.filter(o => o !== pick).flatMap(lines).map(d => `<path d="${d}"/>`).join('');
@@ -87,8 +95,8 @@ const V = {
 <article><h3 class="step">Fill out your profile</h3><p class="body">Choose your career interests and what you want to explore at USC. You can change your profile anytime. Then you can message other BUAI students and set up coffee chats right away.</p><div class="slot">${card(EXAMPLE.little, { still: true })}</div></article>
 <article><h3 class="step">Get your match</h3><p class="body">When enough students have signed up, we match you with a big, a little or both, based on what you have in common. We’ll email you when we have your match.</p><div class="slot">${matchCard(EXAMPLE.little, EXAMPLE.big)}</div></article></div></section>`,
 
-  how: () => `<div class="wrap page">${head('How matching works')}
-<section class="part lead"><h2>First, we see who fits together</h2><p>Your profile says what you’re interested in, what you’re doing at USC, and what you’re looking for or can help with. We compare it with everyone you could be matched with and give each pair a score out of 100.</p><p>Career interests count the most, at 45 points. What the little needs and the big can help with is worth 35. What you’re both doing at USC, like a PDP or research, is worth 20.</p><p>Try it: Priya is a freshman. Pick a big to see how well they fit.</p><div class="card demo" id="demo">${relay()}</div></section>
+  how: () => `<div class="wrap page">${head('How matching works', 'We use maximum weight bipartite matching, solved with the Hungarian algorithm.')}
+<section class="part lead"><h2>First, we see who fits together</h2><p>Your profile says what you’re interested in, what you’re doing at USC, and what you’re looking for or can help with. We compare it with everyone you could be matched with and give each pair a score out of 100.</p><p>Career interests count the most, at 45 points. What the little needs and the big can help with is worth 35. What you’re both doing at USC, like a PDP or research, is worth 20.</p><p>Try it: Emily is a freshman. Pick a big to see how well they fit.</p><div class="card demo" id="demo">${relay()}</div></section>
 <section class="part split">${LINES}<div><h2>Then, we match everyone at once</h2><p>We can’t just give everyone their top score, because two people might fit best with the same big.</p><p>Say Ana and Eli both fit best with Chloe. If Ana gets Chloe, Eli ends up with Sam, and they only score 10. But Ana and Sam score 80. So we match Ana with Sam and Eli with Chloe. Ana still gets a great match, and Eli gets a much better one.</p></div><table class="card scores"><caption class="note">These are example scores. The outlined ones are the matches we’d choose.</caption><thead><tr><td></td><th scope="col">Chloe</th><th scope="col">Sam</th></tr></thead><tbody><tr><th scope="row">Ana</th><td class="num">90</td><td class="num on">80</td></tr><tr><th scope="row">Eli</th><td class="num on">70</td><td class="num">10</td></tr></tbody></table><p class="last-word">We do this for all of BUAI at the same time.</p></section>
 <section class="part">${LINES}<h2>Questions you might have</h2><dl class="rules">${[['Can I choose my big or little?', 'No. We match you based on what you both put in your profiles, so you don’t pick a person. If there’s someone you’d like to meet, you can still set up a coffee chat with them.'], ['Could I end up without a match?', 'Not if you fill out your profile. If there aren’t enough bigs or littles to go around, some people will have two.'], ['What if I don’t fill out my profile?', 'You’ll need one to get matched. We’ll remind you before matching starts.'], ['Do my photo and LinkedIn matter?', 'Not for matching. They just help people get to know you.']].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section></div>`,
 

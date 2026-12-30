@@ -30,7 +30,7 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Only students with a finished profile get matched. Everyone else gets reminders. Someone who finishes after matching shows "Needs a big" until the director picks one.
 - The director has two pages: All matches and Family map. A bar on top of All matches shows how many signed up, emails a reminder to the rest, uploads a roster, and runs matching. After matching, that button becomes "Send match reveal".
 - If a change leaves someone without a big or a little, a short note appears beside their name. Matches show a score but are never called weak or poor.
-- How it works has three parts: how pairs are scored, how everyone is matched at once, and four common questions. Ryan wrote the text, so don't reword it. `tests/how.test.js` checks it word for word. In the Priya example, the bigs are juniors and seniors, and each pair is joined by one line for everything they share. The page doesn't name the algorithm, list the tags or mention the director.
+- How it works has three parts: how pairs are scored, how everyone is matched at once, and four common questions. Ryan wrote the text, so don't reword it. `tests/how.test.js` checks it word for word. The line under the heading names the algorithm. In the Emily example, the bigs are juniors and seniors, and each pair is joined by one line for everything they share. These four students are made up for this page and aren't in the sample roster. The page doesn't list the tags or mention the director.
 - "Ryan Chian ’30" appears in small text at the bottom of every page.
 - Coffee chats: the site suggests a time and place (or Zoom), and both people confirm.
 - Mostly used on laptops, promoted through the BUAI newsletter.
