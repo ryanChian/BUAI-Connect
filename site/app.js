@@ -16,31 +16,32 @@ const TITLES = {
   matches: 'My matches',
   chats: 'Coffee chats',
   profile: 'Profile',
-  needs: 'Needs you',
   all: 'All matches',
-  tree: 'Family tree',
+  map: 'Family map',
 };
+// Links like #family-mei and #student-arjun open the family map. Everything else is a page name.
+const pageOf = h => /^(families$|family-|student-)/.test(h) ? 'map' : h;
 function draw() {
-  let h = location.hash.slice(1);
+  const h = pageOf(location.hash.slice(1));
   const dir = S.role === 'director';
   let v;
-  if (dir) v = ['needs', 'all', 'tree', 'how'].includes(h) ? h : 'needs';
+  if (dir) v = ['all', 'map', 'how'].includes(h) ? h : 'all';
   else {
-    v = ['home', 'meet', 'matches', 'chats', 'profile', 'how'].includes(h) ? h : 'home';
+    v = ['home', 'meet', 'matches', 'chats', 'profile', 'how'].includes(h) || (h === 'map' && canSeeMap()) ? h : 'home';
     if (S.done && v === 'home') v = 'meet';
     if (!S.done && ['meet', 'matches', 'chats'].includes(v)) v = 'home';
   }
   const N = dir
     ? [
-        ['needs', 'Needs you'],
         ['all', 'All matches'],
-        ['tree', 'Family tree'],
+        ['map', 'Family map'],
         ['how', 'How it works'],
       ]
     : S.done
       ? [
           ['meet', 'Meet'],
           ['matches', 'My matches'],
+          ...(canSeeMap() ? [['map', 'Family map']] : []),
           ['chats', 'Coffee chats'],
           ['profile', 'Profile'],
           ['how', 'How it works'],
@@ -57,6 +58,13 @@ function draw() {
   const sk = $('#skip');
   sk.textContent = dir ? 'Add sample sign-ups' : 'Skip to match day';
   sk.hidden = dir ? STUDENTS.every(s => S.in.includes(s.id)) : S.phase === 'live';
+  // The map keeps its place, zoom and full screen while it's open, so only its contents are updated.
+  if (v === 'map' && canSeeMap()) {
+    if (!FamilyMap.isOpen()) $('#app').innerHTML = V.map();
+    FamilyMap.show($('#mapHost'), { people: ready(), pairs: S.pairs, me: S.role === 'student' ? ME : null });
+    return save();
+  }
+  FamilyMap.close();
   $('#app').innerHTML = V[v]();
   if (was) {
     let e = $(was);
@@ -163,22 +171,29 @@ async function find(q) {
   draw();
 }
 const mark = () => {
-  S.undo.push(JSON.stringify([S.pairs, S.kept]));
+  S.undo.push(JSON.stringify(S.pairs));
   if (S.undo.length > 30) S.undo.shift();
 };
-// After a profile is saved, drop pairs its year no longer allows. Once matches are out, fill the gaps right away.
+// Saves a change from the director, and says who it leaves without a big or a little.
+const changeMatches = (pairs, done) => {
+  const before = gaps();
+  mark();
+  S.pairs = pairs;
+  const left = gaps().filter(g => !before.some(b => b.id === g.id && b.need === g.need));
+  draw();
+  toast([done, ...left.map(g => `${first(P(g.id))} now needs a ${g.need}.`)].join(' '));
+};
+// After a profile is saved, drop pairs its year no longer allows. The director then sees who needs a match.
 const settle = () => {
-  const old = JSON.stringify(S.pairs);
+  const old = S.pairs.length;
   S.pairs = S.pairs.filter(x => P(x.b).year > P(x.l).year);
-  if (S.phase === 'live') S.pairs = Match.cover(roster(), S.pairs);
-  if (JSON.stringify(S.pairs) === old) return;
+  if (S.pairs.length === old) return;
   S.undo = [];
   S.opened = false;
 };
 const run = () => {
   S.pairs = Match.match(ready());
   S.phase = 'review';
-  S.kept = [];
   S.undo = [];
 };
 const A = {
@@ -189,8 +204,7 @@ const A = {
   },
   role: d => {
     S.role = d.r;
-    pickNode = '';
-    go(d.r === 'director' ? 'needs' : S.done ? 'meet' : 'home');
+    go(d.r === 'director' ? 'all' : S.done ? 'meet' : 'home');
   },
   skip: () => {
     if (S.role === 'student' && !S.done) {
@@ -203,7 +217,6 @@ const A = {
       return toast('Sample students added');
     }
     if (S.phase === 'collect') run();
-    S.pairs = Match.cover(roster(), S.pairs);
     S.phase = 'live';
     go('meet');
     toast('It’s match day');
@@ -215,7 +228,6 @@ const A = {
     filterOpen = false;
     found = null;
     draft = '';
-    pickNode = '';
     err = '';
     emailDraft = null;
     go('home');
@@ -320,7 +332,8 @@ const A = {
     b.classList.add('on');
     b.querySelector('.lab').hidden = true;
     b.querySelector('.inside').removeAttribute('aria-hidden');
-    S.opened = true;
+    // The family map would give away an invitation that's still closed, so every one has to be open first.
+    S.opened ||= !document.querySelector('.flip:not(.on)');
     save();
     if (!document.querySelector('.flip:not(.on)'))
       setTimeout(() => {
@@ -360,32 +373,9 @@ const A = {
     draw();
     toast('Reminder sent (simulated)');
   },
-  assign: d => {
-    mark();
-    S.pairs.push(d.need === 'big' ? { l: d.id, b: d.to } : { l: d.to, b: d.id });
-    draw();
-    toast(`${first(P(d.to))} is now ${first(P(d.id))}’s ${d.need}`);
-  },
-  swap: d => {
-    mark();
-    S.pairs[d.i] = { l: S.pairs[d.i].l, b: d.to };
-    S.kept.push(S.pairs[d.i].l + d.to);
-    draw();
-    toast('You changed the big');
-  },
-  keep: d => {
-    mark();
-    S.kept.push(d.k);
-    draw();
-  },
-  fill: () => {
-    mark();
-    S.pairs = Match.cover(roster(), S.pairs);
-    draw();
-    toast('Everyone has a match');
-  },
+  email: d => toast(`Email to ${first(P(d.id))} sent (simulated)`),
   undo: () => {
-    [S.pairs, S.kept] = JSON.parse(S.undo.pop());
+    S.pairs = JSON.parse(S.undo.pop());
     draw();
   },
   release: releaseBox,
@@ -393,16 +383,9 @@ const A = {
     S.phase = 'live';
     $('#dlg').close();
     draw();
-    toast('Matches sent (simulated)');
+    toast('Match reveal sent (simulated)');
   },
   roster: rosterBox,
-  node: d => {
-    pickNode = pickNode === d.id ? '' : d.id;
-    const x = $('.tree').scrollLeft;
-    draw();
-    $('.tree').scrollLeft = x;
-    if (d.id) $(`g[data-id="${d.id}"]`)?.focus({ preventScroll: true });
-  },
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -412,12 +395,6 @@ document.addEventListener('click', e => {
 // The heading flips once. A redraw before it finishes keeps the animation.
 document.addEventListener('animationend', e => {
   if (e.target.matches('.say h1 span:last-child')) firstLook = false;
-});
-document.addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-a]')) {
-    e.preventDefault();
-    A.node(e.target.dataset);
-  }
 });
 // Keeps the typed text in the field either way, but only a real USC address is saved.
 function saveEmail() {
@@ -501,11 +478,11 @@ document.addEventListener('change', async e => {
       draw();
       return toast('They’re already matched');
     }
-    mark();
-    S.pairs[t.dataset.i] = { l: x.l, b: t.value };
-    draw();
-    const n = Match.gaps(roster(), S.pairs).length;
-    toast(n ? 'Moved. Someone now needs a match. Look under Needs you.' : 'Moved');
+    changeMatches(S.pairs.with(+t.dataset.i, { l: x.l, b: t.value }), 'Moved.');
+  }
+  if (t.dataset.add && t.value) {
+    const big = P(t.value), little = P(t.dataset.add);
+    changeMatches([...S.pairs, { l: little.id, b: big.id }], `${first(big)} is now ${first(little)}’s big.`);
   }
   if (t.id === 'photo' && t.files[0])
     try {
@@ -551,7 +528,9 @@ addEventListener('hashchange', () => {
   filterOpen = false;
   // Leaving a saved profile drops name and year changes that weren't saved.
   if (S.done) S.form = { firstName: S.me.firstName, lastName: S.me.lastName, preferredName: S.me.preferredName, year: S.me.year };
+  const wasOnMap = FamilyMap.isOpen();
   draw();
+  if (wasOnMap && FamilyMap.isOpen()) return;
   scrollTo(0, 0);
   const h = $('#app h1');
   if (h && !document.activeElement?.matches('input')) {
