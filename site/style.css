@@ -42,7 +42,7 @@ p{text-wrap:pretty;max-width:68ch}
 .ornament{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.1;flex:none}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:26px}
 .sub{font-size:19px;margin-top:10px;max-width:42em}
-.head+.lines{margin-bottom:34px}
+.head+.lines{margin-bottom:34px}.part:has(>.opening){margin-top:0}
 
 /* 4. Buttons and fields */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--cardinal);background:var(--cardinal);color:#fff;font-weight:600;line-height:1.25;text-decoration:none;transition:background .15s,color .15s}
@@ -143,8 +143,7 @@ button.tag:focus-visible{outline:3px solid #000;outline-offset:4px}
 /* 11. How it works */
 .opening{font-size:20px;line-height:1.6;max-width:62ch}
 .opening::first-letter{float:left;font:500 124px/.7 var(--garamond);color:var(--cardinal);padding:8px 12px 0 0}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}.split>.lines{grid-column:1/-1}.split p{margin-top:14px}
-.legend{margin:24px 0 0;padding:18px 24px}.legend>div{grid-template-columns:76px minmax(0,1fr);padding:10px 0}.legend>div+div{border-top:1px solid var(--rule)}.legend .plainlist{display:block;line-height:28px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}.split>.lines{grid-column:1/-1}.split p{margin-top:14px}.last-word{grid-column:1/-1}
 .demo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center;padding:32px;margin-top:24px!important}
 .relay{display:grid;grid-template-columns:110px minmax(30px,1fr) minmax(0,2.3fr);align-items:center}
 .hub{display:grid;justify-items:center;text-align:center}.hub .name{margin-top:10px}
@@ -156,7 +155,7 @@ button.tag:focus-visible{outline:3px solid #000;outline-offset:4px}
 .sum .num{font-size:56px;margin-right:6px}.parts>div{margin-top:18px}.parts>div>p:first-child{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .parts i{display:block;height:5px;margin:6px 0;border:1px solid var(--mid);background:linear-gradient(var(--cardinal) 0 0) 0/calc(var(--v)*100%) 100% no-repeat}
 .scores{width:100%;border-collapse:collapse;text-align:center}.scores caption{caption-side:bottom;padding-top:12px;text-align:left}.scores th{padding:14px}.scores thead{border-bottom:1px solid var(--rule)}.scores tbody th{text-align:left}.scores .num{font-size:42px;padding:18px;color:var(--gray)}.scores .on{color:var(--cardinal);box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 7px var(--cardinal)}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}.rules>div{border-top:1px solid var(--rule);padding:18px 0 26px}.rules dd{margin-top:4px;text-wrap:pretty}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}.rules>div{border-top:1px solid var(--rule);padding:18px 0 26px}.rules dd{margin-top:4px;text-wrap:pretty}
 .after{margin-top:28px}
 
 /* 12. Meet */
@@ -246,7 +245,7 @@ dialog{border:0;padding:0;color:var(--ink)}
 /* 17. Smaller screens */
 @media(max-width:1060px){
   .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}.cols>div:first-child{grid-column:1/-1;grid-row:auto;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px}
-  .grid,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.demo,.sides{grid-template-columns:minmax(0,1fr)}.sides aside{position:static}.split{gap:0 36px}.band .two{gap:32px 40px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo,.sides{grid-template-columns:minmax(0,1fr)}.sides aside{position:static}.split{gap:0 36px}.band .two{gap:32px 40px}
   .meter{grid-template-columns:150px 1fr;padding-left:28px}
 }
 @media(max-width:880px){.hero{background:#fff}.say{position:static;width:auto;padding:28px max(20px,3vw) 28px}.hero{display:flex;flex-direction:column-reverse}.hero img{height:clamp(240px,100svh - 480px,400px);min-height:0;object-position:100% 50%}.say p{margin:10px 0 20px}.band .two{grid-template-columns:minmax(0,1fr)}.band .meter{border-left:0;border-top:1px solid rgba(255,255,255,.4);padding:20px 0 0}.meter.solo{justify-content:start}}
