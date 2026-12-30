@@ -20,3 +20,4 @@ const gone=['Food','Law','Government'].filter(t=>Tags.ALL[t]),noStartups=!Tags.i
 if(gone.length||noStartups||maya)console.log('industry list or default user is wrong',{gone,noStartups,maya});
 if(bare.length||left||size||wrong||fails||over.length||stray.length||gone.length||noStartups||maya)process.exitCode=1;
 require('./families.test.js');
+require('./how.test.js');

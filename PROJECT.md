@@ -30,7 +30,7 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Only students with a finished profile get matched. Everyone else gets reminders. Someone who finishes after matching shows "Needs a big" until the director picks one.
 - The director has two pages: All matches and Family map. A bar on top of All matches shows how many signed up, emails a reminder to the rest, uploads a roster, and runs matching. After matching, that button becomes "Send match reveal".
 - If a change leaves someone without a big or a little, a short note appears beside their name. Matches show a score but are never called weak or poor.
-- The top of How it works explains what a big and a little are.
+- How it works has three parts: how pairs are scored, how everyone is matched at once, and four common questions. Ryan wrote the text, so don't reword it. `tests/how.test.js` checks it word for word. The line under the heading names the algorithm. In the Emily example, the bigs are juniors and seniors, and each pair is joined by one line for everything they share. These four students are made up for this page and aren't in the sample roster. The page doesn't list the tags or mention the director.
 - "Ryan Chian ’30" appears in small text at the bottom of every page.
 - Coffee chats: the site suggests a time and place (or Zoom), and both people confirm.
 - Mostly used on laptops, promoted through the BUAI newsletter.
@@ -65,7 +65,6 @@ It should feel like USC Marshall: classic, calm and carefully made.
 - EB Garamond is always medium (500) with one letter spacing. Show importance with size. The sizes for the main heading, page heading, step title, student name and menu are set once, at the top of `site/style.css`.
 - The home page heading's two lines flip into place once when the page opens, unless the device is set to reduce motion.
 - Don't switch fonts or colors inside a heading. Only use real bold fonts, never ones the browser makes up. Use italics only for suggestions, such as placeholder text, in the gray `--mid`. Typed text is regular and dark. A suggestion is never a prefilled value.
-- How it works opens with a large first letter. It is the only one on the site.
 
 **Drawings and photos**
 - The top of the home page is one wide sunset image of brick campus buildings and a clock tower. Don't stretch, recolor, redraw or tint it. The text sits in the open sky, or above the image on phones.
@@ -95,7 +94,7 @@ The code is in `site/match.js`. It is maximum weight bipartite matching, solved 
 - Very poor pairs cost extra, so one person isn't given a bad match to raise the total.
 - Matching opens at about 85% of the roster (28 of 33 in the sample, counting the person using it).
 
-Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes. They also run `tests/families.test.js`, which checks that every student is in exactly one family and that nothing on the map overlaps, with 33 students, 160 students and 300 random cases.
+Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes. They also run `tests/how.test.js`, which checks the How it works page, and `tests/families.test.js`, which checks that every student is in exactly one family and that nothing on the map overlaps, with 33 students, 160 students and 300 random cases.
 
 To see the site with 160 made-up students, run `node tests/serve-160.js` and open http://localhost:8160.
 
@@ -120,6 +119,7 @@ To see the site with 160 made-up students, run `node tests/serve-160.js` and ope
 - `site/hero.png`: the original home page image. `site/hero.webp` is the smaller copy the page uses.
 - `site/fonts/`: font files
 - `tests/matching.test.js`: matching checks, which also run the family checks
+- `tests/how.test.js`: the How it works text, and that its example scores match `site/match.js`
 - `tests/families.test.js`: family and layout checks
 - `tests/students-160.js`: 160 made-up students, never loaded by the site
 - `tests/serve-160.js`: opens the site with those 160 students
@@ -147,5 +147,5 @@ It is plain HTML, CSS and JavaScript, with no build step. Open `site/index.html`
 - Impeccable: https://github.com/pbakaus/impeccable
 - UI UX Pro Max: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - Taste skill: https://github.com/Leonxlnx/taste-skill
-- Humanizer, for all the text
+- Humanizer, for all the text except How it works
 - React Bits (a component library) inspired the moving line in the score demo. The code was written from scratch: https://reactbits.dev
