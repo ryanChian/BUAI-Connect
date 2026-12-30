@@ -45,8 +45,7 @@ for (const { id } of bigs) {
   page.pick(id);
   const shown = text(page.relay());
   assert(shown.includes(`${total} out of 100 ${best.name.split(' ')[0]} is the best fit of the three.`), `${id}: total and best fit`);
-  assert(by(id).year >= 2, `${id}: only juniors and seniors say what they can help with`);
-  const shared = ['ind', 'role', 'want', 'path'].reduce((n, k) => n + Match.both(me[k], by(id)[k]).length, 0);
+  const shared = ['ind', 'role', 'path'].reduce((n, k) => n + Match.both(me[k], by(id)[k]).length, Match.needs(me, by(id)).length);
   assert.equal(page.relay().match(/class="lit"/g).length, shared, `${id}: one line for each thing they share`);
   rows.forEach((r, i) => assert(shown.includes(`${LABELS[i]} ${r[1]} of ${r[2]} ${LINES[id][i]}`), `${id}: ${LABELS[i]}`));
   console.log(`How it works, Emily and ${id}: ${total} = ${rows.map(r => r[1]).join(' + ')}`);

@@ -12,9 +12,18 @@
   const both = (a, b) => (a || []).filter(x => (b || []).includes(x));
   const WEIGHTS = { career: 45, want: 35, path: 20 };
 
+  // What the younger student wants from a big and the older one can help with. Freshmen and sophomores say
+  // what they want. Sophomores, juniors and seniors say what they can help with. When nobody has said what
+  // they want, or both are in the same class, the pair is compared on the answer they both gave.
+  function needs(a, b) {
+    const [little, big] = a.year <= b.year ? [a, b] : [b, a];
+    if (little.year >= 2) return both(little.help, big.help);
+    return both(little.want, little.year === big.year ? big.want : big.help);
+  }
+
   function score(a, b) {
     const i = both(a.ind, b.ind).length, r = both(a.role, b.role).length;
-    const w = both(a.want, b.want).length, p = both(a.path, b.path).length;
+    const w = needs(a, b).length, p = both(a.path, b.path).length;
     return (i ? 25 : 0) + (r ? 20 : 0) + (w > 1 ? 35 : w ? 22 : 0) + (p ? 20 : 0);
   }
 
@@ -89,6 +98,6 @@
     return cover(people, pairs);
   }
 
-  const api = { WEIGHTS, score, both, assign, gaps, suggest, cover, match, load };
+  const api = { WEIGHTS, score, both, needs, assign, gaps, suggest, cover, match, load };
   if (typeof module !== 'undefined') module.exports = api; else root.Match = api;
 })(this);

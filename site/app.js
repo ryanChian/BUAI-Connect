@@ -351,7 +351,7 @@ const A = {
     b.disabled = true;
     b.textContent = 'Thinking';
     try {
-      const f = x => ({ year: YEAR[x.year], industries: x.ind, roles: x.role, path: x.path, [isHelper(x) ? 'canHelpWith' : 'wants']: x.want });
+      const f = x => ({ year: YEAR[x.year], industries: x.ind, roles: x.role, path: x.path, ...(asksForHelp(x) && { wants: x.want }), ...(canHelp(x) && { canHelpWith: x.help }) });
       const r = await ai(
         `Two students were matched as big and little. The reader: ${JSON.stringify(f(me))}. Their match, ${first(p)}: ${JSON.stringify(f(p))}. In at most 45 plain words, suggest two specific things to ask on a first coffee chat. Use only these facts. No markdown, no greeting, no dashes.`,
         { modelTier: 'default' },
@@ -418,7 +418,7 @@ document.addEventListener('submit', e => {
     S.me.link = $('#link').value;
     for (const k of ['firstName', 'lastName', 'preferredName']) S.form[k] = $('#' + k).value.trim();
     const hasEmail = saveEmail(), W = S.form;
-    err = !W.firstName ? 'firstName' : !W.lastName ? 'lastName' : !hasEmail ? 'email' : W.year === null ? 'year' : !S.me.ind.length && !S.me.role.length ? 'ind' : !isHelper(W) && !S.me.want.length ? 'want' : '';
+    err = !W.firstName ? 'firstName' : !W.lastName ? 'lastName' : !hasEmail ? 'email' : W.year === null ? 'year' : !S.me.ind.length && !S.me.role.length ? 'ind' : asksForHelp(W) && !S.me.want.length ? 'want' : '';
     if (err) return showError();
     const was = S.done;
     if (S.me.year !== W.year) S.undo = [];
@@ -514,6 +514,7 @@ document.addEventListener('change', async e => {
         role: [],
         path: [],
         want: [],
+        help: [],
         chats: 0,
       });
     }
