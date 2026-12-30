@@ -5,7 +5,7 @@ const { list } = require('../site/students.js'), { list: big, withSecondBigs } =
 
 let done = 0;
 const test = (name, run) => { run(); done++; console.log('ok  ', name); };
-const person = (id, year, name = id) => ({ id, name, year, ind: [], role: [], path: [], want: [], chats: 0 });
+const person = (id, year, name = id) => ({ id, name, year, ind: [], role: [], path: [], want: [], help: [], chats: 0 });
 const pair = (l, b) => ({ l, b });
 const user = { ...list[0], id: 'me', name: 'Test User', called: 'Test' };
 

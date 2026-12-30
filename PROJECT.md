@@ -22,9 +22,9 @@ BUAI Connect is a big-little matching and coffee chat site for USC's Artificial 
 - Nobody requests a person by name.
 - Profiles show a photo, name, year, 3 or 4 tags and a LinkedIn link. No hobbies, no "ask me about", no job descriptions.
 - A USC email ending in @usc.edu is required. Only the director's pages show it. Student cards, search and other students never do.
-- Students can pick up to 3 choices in each group: industries, roles, USC paths and what they want. Without a limit, someone who picked everything would match with everyone. The limit is `PICKS` in `site/core.js`.
+- Students can pick up to 3 choices in each group: industries, roles, USC paths, what they want and what they can help with. Without a limit, someone who picked everything would match with everyone. The limit is `PICKS` in `site/core.js`.
 - The profile form starts empty. Students enter a first name, last name, optional preferred name, USC email and year. Cards show the preferred name when there is one. Someone joins the roster when they save their profile.
-- Freshmen and sophomores must answer "What do you want from a Big?" Juniors and seniors get "What can you help a Little with?" instead, and it is optional. Both use the same 9 choices in `site/core.js`, so a want can match an offer. Only their matches and the director see the answer.
+- Freshmen and sophomores must answer "What do you want from a Big?" Sophomores, juniors and seniors get "What can you help a Little with?", and it is optional. Sophomores see both, because they can be a big and a little. Both use the same 9 choices in `site/core.js`, so a want can match an offer. The two answers are saved apart. Only their matches and the director see them.
 - Industries are limited to ones that suit AI for Business careers.
 - Search suggestions start with "Someone who".
 - Only students with a finished profile get matched. Everyone else gets reminders. Someone who finishes after matching shows "Needs a big" until the director picks one.
@@ -89,12 +89,13 @@ It should feel like USC Marshall: classic, calm and carefully made.
 
 The code is in `site/match.js`. It is maximum weight bipartite matching, solved with the Hungarian algorithm.
 
-- Score out of 100: career interests 45, what they want from it 35, USC path 20. These weights are a first guess.
+- Score out of 100: career interests 45, what the little wants and the big can help with 35, USC path 20. These weights are a first guess.
+- Juniors aren't asked what they want, so a junior and a senior are compared on what they can both help with.
 - Every big gets a first little before anyone gets a second.
 - Very poor pairs cost extra, so one person isn't given a bad match to raise the total.
 - Matching opens at about 85% of the roster (28 of 33 in the sample, counting the person using it).
 
-Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes. They also run `tests/how.test.js`, which checks the How it works page, and `tests/families.test.js`, which checks that every student is in exactly one family and that nothing on the map overlaps, with 33 students, 160 students and 300 random cases.
+Run the checks with `node tests/matching.test.js`. They compare the solver with brute force on 300 small cases and check that nobody is left out in 2,000 random cohort mixes. They also run `tests/needs.test.js`, which checks what littles want against what bigs can help with, `tests/how.test.js`, which checks the How it works page, and `tests/families.test.js`, which checks that every student is in exactly one family and that nothing on the map overlaps, with 33 students, 160 students and 300 random cases.
 
 To see the site with 160 made-up students, run `node tests/serve-160.js` and open http://localhost:8160.
 
@@ -119,6 +120,7 @@ To see the site with 160 made-up students, run `node tests/serve-160.js` and ope
 - `site/hero.png`: the original home page image. `site/hero.webp` is the smaller copy the page uses.
 - `site/fonts/`: font files
 - `tests/matching.test.js`: matching checks, which also run the family checks
+- `tests/needs.test.js`: what a little wants against what a big can help with
 - `tests/how.test.js`: the How it works text, and that its example scores match `site/match.js`
 - `tests/families.test.js`: family and layout checks
 - `tests/students-160.js`: 160 made-up students, never loaded by the site

@@ -45,13 +45,13 @@ function meter() {
 const DEMO = {
   little: { name: 'Emily Carter', year: 0, ind: ['Consulting', 'Healthcare'], role: ['Data science'], path: ['Research'], want: ['Class advice', 'Regular check-ins'] },
   bigs: [
-    { id: 'james', name: 'James Miller', year: 2, ind: ['Healthcare', 'Consulting'], role: ['Data science'], path: ['PDP', 'Research', 'Clubs'], want: ['Class advice', 'Regular check-ins'] },
-    { id: 'william', name: 'William Davis', year: 3, ind: ['Finance', 'Consulting', 'Aerospace'], role: ['Data science', 'Strategy'], path: ['PDP', 'Case competitions'], want: ['Recruiting help', 'Class advice', 'Interview practice'] },
-    { id: 'sarah', name: 'Sarah Thompson', year: 2, ind: ['Consulting', 'Healthcare'], role: ['Marketing', 'Strategy'], path: ['PDP', 'Internship'], want: ['Recruiting help', 'Class advice', 'Resume feedback'] }
+    { id: 'james', name: 'James Miller', year: 2, ind: ['Healthcare', 'Consulting'], role: ['Data science'], path: ['PDP', 'Research', 'Clubs'], help: ['Class advice', 'Regular check-ins'] },
+    { id: 'william', name: 'William Davis', year: 3, ind: ['Finance', 'Consulting', 'Aerospace'], role: ['Data science', 'Strategy'], path: ['PDP', 'Case competitions'], help: ['Recruiting help', 'Class advice', 'Interview practice'] },
+    { id: 'sarah', name: 'Sarah Thompson', year: 2, ind: ['Consulting', 'Healthcare'], role: ['Marketing', 'Strategy'], path: ['PDP', 'Internship'], help: ['Recruiting help', 'Class advice', 'Resume feedback'] }
   ]
 };
 const parts = (a, b) => {
-  const i = Match.both(a.ind, b.ind), r = Match.both(a.role, b.role), w = Match.both(a.want, b.want), p = Match.both(a.path, b.path);
+  const i = Match.both(a.ind, b.ind), r = Match.both(a.role, b.role), w = Match.needs(a, b), p = Match.both(a.path, b.path);
   const jobs = [...i, ...r].map(low), needs = list(w.map(low)), none = 'They don’t have any of these in common.';
   return [
     ['Career interests', (i.length ? 25 : 0) + (r.length ? 20 : 0), 45, jobs.length ? `They’re both interested in ${list(jobs)}.` : none],
@@ -85,8 +85,9 @@ const EXAMPLE = {
 // What a pair shares from the big and little question, worded for the year of each person.
 const wantLine = (me, p, want) => {
   const t = list(want.map(low));
-  if (isHelper(me)) return isHelper(p) ? `You can both help a little with ${t}.` : `They want ${t}, and you can help.`;
-  return isHelper(p) ? `You want ${t}, and they can help.` : `You both want ${t}.`;
+  if (!asksForHelp(me) && !asksForHelp(p)) return `You can both help a little with ${t}.`;
+  if (me.year === p.year) return `You both want ${t}.`;
+  return me.year > p.year ? `They want ${t}, and you can help.` : `You want ${t}, and they can help.`;
 };
 
 const V = {
@@ -130,7 +131,7 @@ ${T.length ? `<section class="part"><h2>Messages</h2><ul class="card lines-list"
   profile() {
     const me = self(S.form);
     const field = (k, title, extra = '', bad = '') => `<fieldset id="g-${k}"><legend>${title}</legend>${extra}${err === k ? `<p class="err" role="alert">${bad}</p>` : ''}<div class="set">${choices(k)}</div></fieldset>`;
-    return `<div class="wrap page">${head('Your profile', 'Change anything you like. Your matches are based on these tags.')}<div class="sides"><form class="card sheet" id="prof">${nameFields()}${emailField()}${yearField()}<div class="photo">${face(me, 'big')}<div><label for="photo">Add a photo of yourself</label><input type="file" id="photo" accept="image/*"></div></div>${field('ind', 'Industries', '<p class="note">Choose up to 3.</p>', 'Choose at least one industry or role.')}${field('role', 'Roles', '<p class="note">Choose up to 3.</p>')}${field('path', 'Your path at USC', '<p class="note">Choose up to 3. PDP is the Progressive Degree Program.</p>')}${me.year === null ? '' : isHelper(me) ? field('help', 'What can you help a Little with?', '<p class="note">Optional. Choose up to 3. Only your matches and the director can see this.</p>') : field('want', 'What do you want from a Big?', '<p class="note">Required. Choose up to 3. Only your matches and the director can see this.</p>', 'Choose at least one so we know who to look for.')}<label class="f" for="link">LinkedIn link</label><input id="link" type="url" placeholder="https://www.linkedin.com/in/" value="${esc(me.link)}"><p class="after"><button class="btn">${S.done ? 'Save profile' : 'Save and meet people'}</button></p></form><aside id="preview">${preview()}</aside></div></div>`;
+    return `<div class="wrap page">${head('Your profile', 'Change anything you like. Your matches are based on these tags.')}<div class="sides"><form class="card sheet" id="prof">${nameFields()}${emailField()}${yearField()}<div class="photo">${face(me, 'big')}<div><label for="photo">Add a photo of yourself</label><input type="file" id="photo" accept="image/*"></div></div>${field('ind', 'Industries', '<p class="note">Choose up to 3.</p>', 'Choose at least one industry or role.')}${field('role', 'Roles', '<p class="note">Choose up to 3.</p>')}${field('path', 'Your path at USC', '<p class="note">Choose up to 3. PDP is the Progressive Degree Program.</p>')}${asksForHelp(me) ? field('want', 'What do you want from a Big?', '<p class="note">Required. Choose up to 3. Only your matches and the director can see this.</p>', 'Choose at least one so we know who to look for.') : ''}${canHelp(me) ? field('help', 'What can you help a Little with?', '<p class="note">Optional. Choose up to 3. Only your matches and the director can see this.</p>') : ''}<label class="f" for="link">LinkedIn link</label><input id="link" type="url" placeholder="https://www.linkedin.com/in/" value="${esc(me.link)}"><p class="after"><button class="btn">${S.done ? 'Save profile' : 'Save and meet people'}</button></p></form><aside id="preview">${preview()}</aside></div></div>`;
   },
 
   // The family map draws itself. See map.js.

@@ -11,9 +11,10 @@
   const random = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
   const pick = (from, n) => from.map(t => [random(), t]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
   const some = max => 1 + Math.floor(random() * max);
+  const answers = year => ({ want: year < 2 ? pick(WANT, 1 + some(2)) : [], help: year > 0 ? pick(WANT, 1 + some(2)) : [] });
   const list = Array.from({ length: 160 }, (_, i) => ({
     id: 't' + i, name: `${FIRST[i % FIRST.length]} ${LAST[(i * 7 + Math.floor(i / FIRST.length)) % LAST.length]}`, year: i % 4,
-    ind: pick(IND, some(3)), role: pick(ROLE, some(2)), path: pick(PATH, some(2)), want: pick(WANT, 1 + some(2)), chats: Math.floor(random() * 4), early: true
+    ind: pick(IND, some(3)), role: pick(ROLE, some(2)), path: pick(PATH, some(2)), ...answers(i % 4), chats: Math.floor(random() * 4), early: true
   }));
   // Second bigs, added on top of the matches. One stays inside the family, the others join two families.
   function withSecondBigs(pairs) {

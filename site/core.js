@@ -21,12 +21,12 @@ const fresh = () => ({
 });
 let err = '', S = fresh(), year = -1, tag = '', filterOpen = false, found = null, busy = false, ai = null, draft = '', demo = 'james', plan = null, emailDraft = null, firstLook = true;
 
-// Juniors and seniors are asked what they can help a little with. Everyone younger is asked what they want from a big.
-const isHelper = p => p.year >= 2;
+// Freshmen and sophomores are asked what they want from a big. Everyone but freshmen is asked what they can help a little with.
+const asksForHelp = p => p.year !== null && p.year < 2, canHelp = p => p.year > 0;
 // The person using the site. They join the roster once they save a profile.
 const self = (who = S.me) => {
   const called = (who.preferredName || who.firstName).trim(), me = { ...S.me, ...who };
-  return { ...me, id: ME, chats: 0, called, name: `${called} ${who.lastName.trim()}`.trim(), want: isHelper(me) ? me.help : me.want };
+  return { ...me, id: ME, chats: 0, called, name: `${called} ${who.lastName.trim()}`.trim(), want: asksForHelp(me) ? me.want : [], help: canHelp(me) ? me.help : [] };
 };
 const roster = () => [...(S.done ? [self()] : []), ...STUDENTS, ...S.extra];
 const P = id => id === ME ? self() : roster().find(p => p.id === id);
@@ -57,7 +57,7 @@ const when = s => { const [i, j] = s.split('-'); return `${DAYS[i]} at ${TIMES[j
 const cardTags = p => ({ ind: p.ind.slice(0, 2), role: p.role.slice(0, p.ind[1] ? 1 : 2), path: p.path.slice(0, 1) });
 const allTags = p => ({ ind: p.ind, role: p.role, path: p.path });
 const flat = g => [...g.ind, ...g.role, ...g.path];
-const share = (a, b) => ({ job: [...Match.both(a.ind, b.ind), ...Match.both(a.role, b.role)], path: Match.both(a.path, b.path), want: Match.both(a.want, b.want) });
+const share = (a, b) => ({ job: [...Match.both(a.ind, b.ind), ...Match.both(a.role, b.role)], path: Match.both(a.path, b.path), want: Match.needs(a, b) });
 
 // The toast sits in the browser's top layer, so it stays readable over an open dialog.
 const toast = t => {
